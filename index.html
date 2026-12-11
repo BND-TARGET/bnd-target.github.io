@@ -3203,6 +3203,47 @@ const favor295=favorClaim;favorClaim=function(){let f=personalState().favor,read
 const group295=markGroup280;markGroup280=function(b){if(mapVisible279()&&!simulating272&&validGroup288(b)){let l=lines43(scene35(encounter43.i))[encounter43.step];if(l?.id&&npcMark295('group',l.id))bndStorage253.setItem(STORE,JSON.stringify(data));}return group295(b);};
 const observe295=observeDaily291;observeDaily291=function(){observe295();if(!active261()||!mapVisible279()||simulating272)return;let q=ensureQuestPeriods().npc38;if(!q?.items.some(x=>x.type==='observe'&&!x.p))return;let dirty=false;for(let n of NPCS){if(npcPlace23(n)!==place23||!npcAllowed295(n,'observe')||/취침|수면/.test(activity41(n)||''))continue;if(npcMark295('observe',n.id))dirty=true;}if(dirty)bndStorage253.setItem(STORE,JSON.stringify(data));};
 
+// v296: collapse duplicate emergency safety meetings, including completed archive entries.
+function safetyDay296(e){if(!e||e.title!=='긴급 특별회의'||e.detail!=='긴급 안전 대책')return null;let m=String(e.date||'').match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);return m?m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'):null;}
+function repairSafety296(now=Date.now()){
+ if(!currentUser||simulating272)return false;
+ let q=data.shared.emergency112??={},arc=archive105(),skip=data.shared.emergencySkip294??={},groups=new Map(),dirty=false;
+ function add(day,key,e,rec,source){if(!day||!key)return;let rows=groups.get(day);if(!rows)groups.set(day,rows=new Map());let row=rows.get(key);if(!row)rows.set(key,row={key,e,rec,source:[]});if(rec)row.rec=rec;if(source)row.source.push(source);}
+ for(let [k,e] of Object.entries(q))add(safetyDay296(e),e.key,e,arc[e.key],k);
+ for(let [k,r] of Object.entries(arc)){let e=r.replay111?.event;if(e)add(safetyDay296({...e,date:e.date||r.replay111.date}),k,e,r,null);}
+ for(let rows of groups.values()){
+  let a=[...rows.values()];if(a.length<2)continue;
+  let rank=x=>x.rec?.state==='완료'||x.rec?.replay111?.state==='완료'?3:x.rec?.replay111?2:x.rec?1:0;
+  a.sort((x,y)=>rank(y)-rank(x)||(y.rec?.replay111?.ids?.length||0)-(x.rec?.replay111?.ids?.length||0)||(x.e.start||0)-(y.e.start||0)||x.key.localeCompare(y.key));
+  let keep=a[0];
+  for(let x of a.slice(1)){
+   for(let k of x.source){skip[k]=now;delete q[k];}
+   for(let n of NPCS){let v=statusOf(n)?.injury;if(v&&x.source.includes(v.emergencyKey292)){if(keep.source.length)v.emergencyKey292=keep.source[0];else skip[v.emergencyKey292]=now;}}
+   if(arc[x.key])delete arc[x.key];
+   for(let p of Object.values(players129())){let seen=p?.archiveSeen111;if(seen){if(seen[x.key])seen[keep.key]=true;delete seen[x.key];}}
+   dirty=true;
+  }
+ }
+ if(dirty)bndStorage253.setItem(STORE,JSON.stringify(data));
+ return dirty;
+}
+const safetyRepairBase296=emergencyRepair292;
+emergencyRepair292=function(now=Date.now()){repairSafety296(now);safetyRepairBase296(now);};
+const safetyRecordsBase296=records111;
+records111=function(){repairSafety296();return safetyRecordsBase296();};
+const safetyQueueBase296=queue112;
+queue112=function(key,detail,ids,at){
+ if(detail==='긴급 안전 대책'&&currentUser&&!simulating272){
+  repairSafety296();
+  let q=data.shared.emergency112??={},skip=data.shared.emergencySkip294??={};
+  if(q[key]||skip[key])return;
+  let d=new Date(Math.max(Date.now(),at||0)+15*60000),day=safetyDay296({title:'긴급 특별회의',detail,date:date105(d)});
+  let existing=Object.values(q).some(e=>safetyDay296(e)===day)||Object.values(archive105()).some(r=>{let e=r.replay111?.event;return e&&safetyDay296({...e,date:e.date||r.replay111.date})===day;});
+  if(existing){skip[key]=Date.now();bndStorage253.setItem(STORE,JSON.stringify(data));return;}
+ }
+ let out=safetyQueueBase296(key,detail,ids,at);repairSafety296();return out;
+};
+
 function finishBoot257(){clearTimeout(window.bootTimeout257);document.body.classList.remove('boot257');}
 if(client253){client253.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){recovery253=true;setTimeout(recoveryUI256,0);}});restore256().finally(finishBoot257);}else{status253('연결 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인하세요.');finishBoot257();}
 </script>
