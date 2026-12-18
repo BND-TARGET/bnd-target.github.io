@@ -91,9 +91,18 @@ footer{color:#707070;font-size:10px;text-align:center;padding:25px 0 10px;letter
 #visitPage268 .visitQuick268 button{padding:9px 4px;overflow-wrap:anywhere}
 @media(max-width:650px){#visitPage268 .visitAgent262 img{width:30px;height:30px}#visitPage268 .visitAgent262 small{font-size:10px}}
 </style><style>
-.teamRelationGrid299{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-@media(max-width:850px){.teamRelationGrid299{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.teamRelationGrid299{grid-template-columns:minmax(0,1fr)}}
+.teamTabs303{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 12px}
+.teamTabs303 .btn{margin:0;padding:9px 10px;min-width:0;font-size:12px;white-space:nowrap}
+.teamCard303{padding:10px 12px}
+.teamHead303{display:flex;align-items:center;gap:8px;padding:0 0 9px}
+.teamHead303 .avatar{width:38px;height:38px;flex:0 0 38px}
+.teamPeer303{border-top:1px solid var(--line);padding:9px 0;min-width:0}
+.teamPeer303:last-child{padding-bottom:0}
+.teamPeerTop303{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.teamPeerTop303>span{color:#d16b7b;font-variant-numeric:tabular-nums;white-space:nowrap}
+.teamPeer303 .small{margin-top:3px}
+.teamRecent303{font-size:11px;color:var(--muted);line-height:1.45;margin-top:3px;overflow-wrap:anywhere}
+@media(max-width:560px){.teamTabs303 .btn{padding:8px 9px}.teamCard303{padding:9px}.teamPeer303{padding:7px 0}.teamPeerTop303>span{font-size:12px}}
 </style>
 </head>
 <body class="boot257">
@@ -200,10 +209,7 @@ footer{color:#707070;font-size:10px;text-align:center;padding:25px 0 10px;letter
 <section class="section" id="teamRelations299">
  <div class="panel">
   <h2>NPC 간 관계</h2>
-  <div class="actions" style="margin:0 0 12px">
-   <button type="button" class="btn primary" id="teamBondTab299" onclick="selectTeamRelation299('bond')">🩷 NPC별 애정도</button>
-   <button type="button" class="btn" id="teamMoodTab299" onclick="selectTeamRelation299('mood')">🩵 기분</button>
-  </div>
+  <div id="teamNav303" class="teamTabs303" role="group" aria-label="조직원 및 기분 선택"></div>
   <div id="teamRelationBody299"></div>
  </div>
 </section>
@@ -211,7 +217,7 @@ footer{color:#707070;font-size:10px;text-align:center;padding:25px 0 10px;letter
 <section class="section" id="quests"><div class="quest-columns"><div class="panel"><div class="eyebrow">Daily routine</div><h2>일일 퀘스트</h2><p class="muted small">매일 자정(브라우저 현지 시간)에 갱신됩니다. 플레이어별 진행도와 보상입니다.</p><div id="questList" class="list"></div></div><div class="panel"><div class="eyebrow">Weekly objective</div><h2>주간 퀘스트</h2><p class="muted small">매주 월요일 기준으로 갱신됩니다.</p><div id="weeklyQuestList" class="list"></div></div></div><div class="panel" style="margin-top:16px"><div class="eyebrow">Limited event</div><h2>기간 한정 이벤트</h2><p class="muted small">이벤트 보상은 플레이어별로 한 번만 수령할 수 있습니다.</p><div id="eventQuestList" class="list"></div></div><div class="panel" style="margin-top:16px"><div class="eyebrow">Permanent records</div><h2>업적</h2><p class="muted small">조건을 달성하면 계정당 한 번 보상을 받을 수 있습니다.</p><div id="achievementList" class="list"></div></div></section>
 <section class="section" id="personal"><div class="panel"><h2>개인 활동</h2><p class="muted">의뢰 비용 없이 크레딧을 획득하세요. 모든 진행은 개인별로 저장됩니다.</p><div class="shop-tabs" id="personalTabs"></div><div id="personalBody" class="list"></div></div></section><section class="section" id="records"><div class="panel"><div class="eyebrow">Personal contract archive</div><h2>내 의뢰 기록</h2><div id="recordList" class="list"></div></div></section>
 <section class="section" id="schedule26"><div class="panel"><h2>BND 일정표</h2><p class="muted small">현재 상태 및 다음 4개 일상 예정 · 의뢰와 치료가 우선합니다.</p><div id="scheduleBody26"></div></div></section><section class="section" id="shop"><div class="grid"><div class="panel"><div class="eyebrow">BND supply store</div><h2>일반 상점</h2><p class="muted small">정보 거래·장비 거래·선물 거래·식음료 거래·할인 쿠폰을 이용할 수 있습니다. 구매 내역과 재고는 플레이어별로 독립 저장됩니다.</p><div class="shop-tabs" role="tablist" aria-label="상점 카테고리"><button type="button" class="shop-tab btn active" id="shop-tab-info" role="tab" aria-controls="shop-panel-info" aria-selected="true" onclick="selectShopCategory('info')">정보</button><button type="button" class="shop-tab btn" id="shop-tab-gear" role="tab" aria-controls="shop-panel-gear" aria-selected="false" onclick="selectShopCategory('gear')">장비</button><button type="button" class="shop-tab btn" id="shop-tab-gift" role="tab" aria-controls="shop-panel-gift" aria-selected="false" onclick="selectShopCategory('gift')">선물</button><button type="button" class="shop-tab btn" id="shop-tab-food" role="tab" aria-controls="shop-panel-food" aria-selected="false" onclick="selectShopCategory('food')">식음료</button><button type="button" class="shop-tab btn" id="shop-tab-coupon" role="tab" aria-controls="shop-panel-coupon" aria-selected="false" onclick="selectShopCategory('coupon')">쿠폰</button></div><div id="shop-panel-info" class="shop-category" role="tabpanel" aria-labelledby="shop-tab-info"><h3>정보 거래</h3><div id="infoShop" class="list"></div></div><div id="shop-panel-gear" class="shop-category" role="tabpanel" aria-labelledby="shop-tab-gear" hidden><h3>장비 거래</h3><div id="gearShop" class="list"></div></div><div id="shop-panel-gift" class="shop-category" role="tabpanel" aria-labelledby="shop-tab-gift" hidden><h3>선물 거래</h3><div id="giftShop" class="list"></div></div><div id="shop-panel-food" class="shop-category" role="tabpanel" aria-labelledby="shop-tab-food" hidden><h3>식음료 거래</h3><div id="foodShop224" class="list"></div></div><div id="shop-panel-coupon" class="shop-category" role="tabpanel" aria-labelledby="shop-tab-coupon" hidden><h3>할인 쿠폰</h3><div id="couponShop" class="list"></div></div></div><div class="panel"><div class="eyebrow">My inventory</div><h2>보유 아이템</h2><div id="itemInventory" class="list shop-inventory"></div><hr class="divider"><h3>보유 쿠폰</h3><div id="couponInventory" class="list"></div><hr class="divider"><h3>쿠폰 해금 현황</h3><div id="couponUnlocks" class="list"></div><hr class="divider"><h3>선물 전달 안내</h3><p class="muted small">선물은 상점에서 구매한 뒤 메신저에서 해당 멤버에게 직접 전달할 수 있습니다. 선물은 구매 제한 없이 보유할 수 있습니다. NPC별 취향과 효과는 전달하기 전까지 공개되지 않습니다.</p></div></div></section>
-<footer>BND · v301</footer>
+<footer>BND · v304</footer>
 </div>
 </div>
 <div id="profileModal" class="modal hidden"><div class="modal-card"><h2>플레이어 프로필</h2><label for="profileNickname">닉네임</label><input id="profileNickname" class="field" maxlength="18"><label for="profileIntro">자기소개</label><textarea id="profileIntro" class="field" rows="3" maxlength="120" placeholder="나를 소개하는 짧은 문장"></textarea><div class="profile-actions"><button class="btn secondary" onclick="closeProfile()">취소</button><button class="btn primary" onclick="saveProfile()">저장</button></div></div></div>
@@ -1268,7 +1274,7 @@ let open104=false;function giftPanel104(){if(!currentUser)return;let info=docume
 const routine104=routine27;routine27=function(i,t){let r=routine104(i,t),u=data.shared?.giftUse104?.[NPCS[i].id];if(currentUser&&u&&!u.life289&&t>=u.start&&t<u.end&&!statusOf(NPCS[i]).active&&!/취침|회의|치료|부상|이동 요청/.test(r.activity||''))return {place:u.place,activity:u.activity,end:u.end};return r;};
 function giftTick104(){if(!currentUser)return;let now=Date.now(),root=data.shared.giftUse104??={};for(let i=0;i<6;i++){let n=NPCS[i],u=root[n.id],r=routine104(i,now),st=statusOf(n);if(u&&now<u.end)continue;if(u&& !u.done){u.done=true;let a=stock104(n.id)[u.gift],spec=uses104[u.gift];if(a&&a.count>0&&spec&&!st.active){a.used=(a.used||0)+1;if(a.used>=spec[0]){a.count--;a.used=0;}}}if(u&&now-u.start<3600000||st.active||st.reservation||/치료|부상|휴가|연락 두절/.test(st.status||'')||!/휴식|개인 시간|음악 감상|산책|흡연|커피|차 마시기/.test(r.activity||'')||r.end-now<300000)continue;let a=stock104(n.id),pool=GIFT_CATALOG.filter(g=>a[g.id]?.count>0&&(uses104[g.id]||durable104[g.id])&&!/흡연/.test(uses104[g.id]?.[1]||durable104[g.id]||''));if(!pool.length)continue;let g=pool[Math.floor(Math.random()*pool.length)],rating=giftRating(n.id,g.id);if(Math.random()>({'최애':.8,'좋아함':.55,'무난함':.25,'싫어함':.03,'최악':.005}[rating]||0))continue;let spec=uses104[g.id],activity=spec?.[1]||durable104[g.id],duration=g.id==='giftV25_21'?90:10;if(r.end-now<duration*60000)continue;root[n.id]={gift:g.id,start:now,end:now+duration*60000,place:spec?.[2]>=0?spec[2]:activity==='흡연'?19:7+i,activity:activity+' · '+g.name,done:false};}bndStorage253.setItem(STORE,JSON.stringify(data));}
 setInterval(()=>giftTick289(),60000);setInterval(giftPanel104,500);
-const bond104=renderBond87;renderBond87=function(){bond104();let el=document.getElementById('bond87'),i=ids85.indexOf(selected50);if(!el||i<0)return;let logs=team85().logs.filter(l=>l.i===i||l.j===i).slice(0,5),key=JSON.stringify(logs.map(l=>l.at));let d=el.querySelector('.history104');if(d?.dataset.key===key)return;let was=d?.open;d?.remove();d=document.createElement('details');d.className='history104';d.dataset.key=key;d.open=!!was;d.innerHTML='<summary style="cursor:pointer;margin-top:10px">최근 관계 기록 ('+logs.length+')</summary>'+logs.map(l=>'<p class="small muted">'+new Date(l.at).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})+' · '+NPCS[l.i===i?l.j:l.i].id2+' · '+esc(l.reason)+' · '+esc(l.state)+'</p>').join('');el.append(d);};
+const bond104=renderBond87;renderBond87=function(){bond104();let el=document.getElementById('bond87'),i=ids85.indexOf(selected50);if(!el||i<0)return;let logs=team85().logs.filter(l=>!ordinaryBond302(l)&&(l.i===i||l.j===i)).slice(0,5),key=JSON.stringify(logs.map(l=>l.at));let d=el.querySelector('.history104');if(d?.dataset.key===key)return;let was=d?.open;d?.remove();d=document.createElement('details');d.className='history104';d.dataset.key=key;d.open=!!was;d.innerHTML='<summary style="cursor:pointer;margin-top:10px">최근 관계 기록 ('+logs.length+')</summary>'+logs.map(l=>'<p class="small muted">'+new Date(l.at).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})+' · '+NPCS[l.i===i?l.j:l.i].id2+' · '+esc(l.reason)+' · '+esc(l.state)+'</p>').join('');el.append(d);};
 setInterval(renderBond87,2000);
 
 // v105 organization calendar, shared event outcomes
@@ -1716,7 +1722,7 @@ extra35.push(...[{"ids": ["park", "riwoo"], "lines": ["차에 우산 하나 더 
 let collectionPage140=document.createElement('section');collectionPage140.id='collection140';collectionPage140.className='section';collectionPage140.innerHTML='<div class="panel"><h2>아카이브</h2><p class="muted">관찰한 대사와 조직원 관계 변화 기록</p><button class="btn" onclick="kind140=0;page140=0;render140()">상호작용 대사</button> <button class="btn" onclick="kind140=2;page140=0;render140()">개인 대사</button> <button class="btn" onclick="kind140=1;page140=0;render140()">관계 변화</button> <select id="filter140" onchange="page140=0;render140()"><option value="">전체 조직원</option>'+NPCS.map(n=>'<option value="'+n.id+'">'+n.id2+'</option>').join('')+'</select><div id="collectionBody140"></div></div>';document.getElementById('archivePage114').after(collectionPage140);
 let collectionButton140=document.createElement('button');collectionButton140.className='tab';collectionButton140.dataset.tab='collection140';collectionButton140.textContent='아카이브';collectionButton140.onclick=()=>tab('collection140');mb114.after(collectionButton140);
 let kind140=0,page140=0;
-function render140(){if(!currentUser)return;if(kind140===2){renderSolo199();return;}document.getElementById('collectionBody140')._soloHtml200=null;let id=document.getElementById('filter140').value,body=document.getElementById('collectionBody140'),rows=kind140?team85().logs.filter(l=>!id||NPCS[l.i]?.id===id||NPCS[l.j]?.id===id):life24().archive.filter(x=>scene35(x.idx)&&(!id||scene35(x.idx).ids.includes(id))).slice().sort((a,b)=>b.at-a.at);let pages=Math.max(1,Math.ceil(rows.length/10));page140=Math.max(0,Math.min(page140,pages-1));body.innerHTML='<p class="muted">'+(kind140?'관계 변화':'수집한 대사')+' · '+rows.length+'개</p>'+rows.slice(page140*10,page140*10+10).map(x=>{let date=new Date(x.at).toLocaleString('ko-KR');if(kind140)return '<div class="listitem"><b>'+esc(bondTitle206(x))+'</b><p>'+esc(date+' · '+x.reason+' · '+x.state)+'</p><p>🩷 '+esc(NPCS[x.i].id2+' '+(Math.round(x.a)>0?'+':'')+Math.round(x.a)+' / '+NPCS[x.j].id2+' '+(Math.round(x.b)>0?'+':'')+Math.round(x.b))+'</p></div>';let v=scene35(x.idx);return '<details class="listitem"><summary>'+esc(v.ids.map(id=>NPCS.find(n=>n.id===id).id2).join(' · ')+' / '+x.place)+'</summary><p class="muted">'+esc(date)+'</p>'+lines43(v).map(l=>'<p>'+esc((l.id?NPCS.find(n=>n.id===l.id).id2+': ':'')+l.line)+'</p>').join('')+'</details>';}).join('')+(!rows.length?'<p class="muted">아직 기록이 없습니다.</p>':'')+'<p><button class="btn" '+(page140===0?'disabled':'')+' onclick="page140--;render140()">이전</button> '+(page140+1)+' / '+pages+' <button class="btn" '+(page140+1>=pages?'disabled':'')+' onclick="page140++;render140()">다음</button></p>';}
+function render140(){if(!currentUser)return;if(kind140===2){renderSolo199();return;}document.getElementById('collectionBody140')._soloHtml200=null;let id=document.getElementById('filter140').value,body=document.getElementById('collectionBody140'),rows=kind140?team85().logs.filter(l=>!ordinaryBond302(l)&&(!id||NPCS[l.i]?.id===id||NPCS[l.j]?.id===id)):life24().archive.filter(x=>scene35(x.idx)&&(!id||scene35(x.idx).ids.includes(id))).slice().sort((a,b)=>b.at-a.at);let pages=Math.max(1,Math.ceil(rows.length/10));page140=Math.max(0,Math.min(page140,pages-1));body.innerHTML='<p class="muted">'+(kind140?'관계 변화':'수집한 대사')+' · '+rows.length+'개</p>'+rows.slice(page140*10,page140*10+10).map(x=>{let date=new Date(x.at).toLocaleString('ko-KR');if(kind140)return '<div class="listitem"><b>'+esc(bondTitle206(x))+'</b><p>'+esc(date+' · '+x.reason+' · '+x.state)+'</p><p>🩷 '+esc(NPCS[x.i].id2+' '+(Math.round(x.a)>0?'+':'')+Math.round(x.a)+' / '+NPCS[x.j].id2+' '+(Math.round(x.b)>0?'+':'')+Math.round(x.b))+'</p></div>';let v=scene35(x.idx);return '<details class="listitem"><summary>'+esc(v.ids.map(id=>NPCS.find(n=>n.id===id).id2).join(' · ')+' / '+x.place)+'</summary><p class="muted">'+esc(date)+'</p>'+lines43(v).map(l=>'<p>'+esc((l.id?NPCS.find(n=>n.id===l.id).id2+': ':'')+l.line)+'</p>').join('')+'</details>';}).join('')+(!rows.length?'<p class="muted">아직 기록이 없습니다.</p>':'')+'<p><button class="btn" '+(page140===0?'disabled':'')+' onclick="page140--;render140()">이전</button> '+(page140+1)+' / '+pages+' <button class="btn" '+(page140+1>=pages?'disabled':'')+' onclick="page140++;render140()">다음</button></p>';}
 const tab140=tab;tab=function(name){tab140(name);if(name==='collection140'){page140=0;render140();}};
 const show140=show43;show43=function(){show140();let el=document.getElementById('observe24');if(!el||!currentUser)return;if(!el.querySelector('.collectionLink140')){let b=document.createElement('button');b.className='btn collectionLink140';b.textContent='전체 수집 대사 보기';b.onclick=()=>{kind140=0;document.getElementById('filter140').value='';tab('collection140');};el.append(b);}};
 const bond140=renderBond87;renderBond87=function(){bond140();let el=document.getElementById('bond87');if(!el||el.querySelector('.collectionLink140'))return;let b=document.createElement('button');b.className='btn collectionLink140';b.textContent='전체 관계 변화 보기';b.onclick=()=>{kind140=1;document.getElementById('filter140').value=selected50;tab('collection140');};el.append(b);};
@@ -3310,6 +3316,12 @@ const changeBase298=change85;change85=function(i,j,a,b,why,state){if(!currentUse
  // Scale using each participant's own mood rather than the other member's.
  let out=changeBase298(i,j,scale298(na.id,a),scale298(nb.id,b),why,state),l=team85().logs[0];if(l){l.c298=[p.c[na.id],p.c[nb.id]];l.t298=[p.trust[na.id],p.trust[nb.id]];}return out;
 };
+function ordinaryBond302(log){return log?.state==='평상시'&&log?.reason==='반복된 일상 교류';}
+const changeBase302=change85;change85=function(i,j,a,b,why,state){
+ let logs=team85().logs,prior=logs[0],result=changeBase302(i,j,a,b,why,state);
+ if(logs[0]!==prior&&logs[0]?.i===i&&logs[0]?.j===j&&ordinaryBond302(logs[0]))logs.shift();
+ return result;
+};
 function pairData298(i,j){let p=moodRoot298().pairs[[i,j].sort((a,b)=>a-b).join(':')];return {c:p?.c[NPCS[i].id]??12,t:p?.trust[NPCS[i].id]??Math.round(team85().scores[i][j]*.9)};}
 const giftLife298=giftRecord289;giftRecord289=function(id,gid,kind,owner,now){giftLife298(id,gid,kind,owner,now);if(!currentUser)return;let rating=giftRating(id,gid),d=kind==='소비'?(['최애','좋아함'].includes(rating)?6:['최악','싫어함'].includes(rating)?-4:2):kind==='고장'||kind==='분실'||kind==='파손'?-8:kind==='수리'||kind==='재발견'?8:kind==='나눠 먹기'?3:0;if(d)moodChange298(id,d,kind+' · '+(GIFT_CATALOG.find(g=>g.id===gid)?.name||gid),now);};
 const moodSpeech298=[
@@ -3321,9 +3333,71 @@ const moodSpeech298=[
  ['죄송해요. 지금은 혼자 있고 싶어요.','오늘은 좀 속상해요.','저 오늘 조금 예민한 것 같아요.','그럭저럭 괜찮아요!','오늘 편안해요!','오늘 기분 좋아요!!','오늘 완전 좋은 날이에요!!']
 ];
 function moodLine298(n,b){let v=moodSpeech298[NPCS.indexOf(n)][b];return Array.isArray(v)?v[formal97(n.id)?0:1]:v;}
-const replyBase298=replyFor;replyFor=function(n,t){let base=replyBase298(n,t);if(typeof base!=='string'||base.startsWith('자동 응답')||statusOf(n).active||/취침|수면|연락 두절/.test(activity41(n)))return base;let m=mood298(n.id),b=band298(m.v),ask=/기분|오늘.*어때|잘\s*지내/.test(t),q=/비밀번호|주소 알려|개인정보|기밀|비밀|사생활/.test(t),comfort=/힘내|쉬어|쉬세요|괜찮아|수고했|고생했|걱정|응원|무리하지|힘들지/.test(t),apology=/미안|죄송|사과/.test(t),p=player298(),a=p.actions[n.id]??={};
+
+// v304: high-confidence everyday messages. Keep specialized game and privacy replies.
+function basicIntent304(text,prior=''){
+ let t=String(text||'').trim(),q=t.replace(/[\s!?.,~…ㅋㅎㅠㅜ]+$/g,'').trim();
+ if(!q||/의뢰|임무|작전|선물|부탁|기밀|비밀|사생활|개인정보|비밀번호|주소|연애|가족|첫사랑|과거|속마음|싸웠|화해|냉전|갈등|밥|식사|먹었|먹어|커피|음료|마셨|마셔|훈련.*(?:결과|어땠)|회의.*(?:결과|어땠)/.test(q))return '';
+ const self=/^(?:나는|난|나도|내가|저는|저도|제가|전|나|저)(?=\s|오늘|지금|좀|너무|진짜|정말|많이|바빠|힘들|피곤|지쳤|슬퍼|속상|우울|기뻐|행복|신나|괜찮|화나|화가|짜증|기분|안)/.test(q);
+ const other=/^(?:너는|넌|너도|네가|너|그쪽|당신)(?=\s|오늘|지금|좀|너무|진짜|정말|많이|바빠|바쁘|힘들|힘드|피곤|슬퍼|기뻐|괜찮|기분|뭐|어때|어땠)/.test(q);
+ const question=/[?？]/.test(t)||/(?:냐|니|나요|세요|습니까|으세요|은가|는가|을까|을까요|했나요|했니)$/.test(q);
+ const z=(self||other?q.replace(/^(?:나는|난|나도|내가|나|저는|저도|제가|전|저|너는|넌|너도|네가|너|그쪽|당신)\s*/,''):q).replace(/^(?:오늘(?:은|도)?|지금|요즘|나중에)\s*/,'').replace(/^(?:좀|너무|진짜|정말|많이|완전|되게|조금)\s*/,'');
+ if(/^(너는|넌|너도|너는요|그쪽은)$/.test(q)&&/^(self|day|health)/.test(prior))return 'day';
+ if(/^(왜|왜요|무슨 일|무슨 일이야|무슨 일이에요)$/.test(q)&&/^(day|health|busyAsk|doing)$/.test(prior))return 'why';
+ if(/^(?:응|네|그래|ㅇㅇ|넵|알았어|알겠어|알겠어요|그랬구나|그렇구나)$/.test(q)&&prior)return 'ack';
+ if(/^(?:뭐\s*(?:해|해요|하니|하냐|하는 중|하는 중이야|하는 거야|하고 있어|하고 있어요|하시나요)|무엇을\s*하고 있(?:어|어요|나요)|지금 뭐 하고 있어)$/.test(z))return 'doing';
+ if(/^(?:하루\s*)?(?:어땠어|어땠어요|어땠니|어땠냐|어때|어때요|어떠셨어요|어떠세요)$/.test(z)&&(/오늘|하루/.test(q)||other))return 'day';
+ if(/^(?:기분(?:이|은)?\s*(?:어때|어때요|어떻니|어떠세요|어땠어|어땠어요)|잘\s*지냈(?:어|어요|니)|잘\s*지내(?:요|니)?)$/.test(z)&&!self)return 'day';
+ if(/^(?:바빠|바빠요|바쁘니|바쁘냐|바쁘세요|바쁜가|바쁜 거야|바쁜가요|바쁘다|바빴어|바빴어요)$/.test(z))return !self&&(question||other||/바쁘니|바쁘냐|바쁘세요|바쁜가|바쁜 거야/.test(z))?'busyAsk':'selfBusy';
+ if(/^(?:괜찮아|괜찮아요|괜찮니|괜찮냐|괜찮으세요|괜찮습니까|괜찮은가|괜찮아졌어|괜찮아졌어요|괜찮다|괜찮았어|괜찮았어요)$/.test(z))return !self&&(question||other||/괜찮니|괜찮냐|괜찮으|괜찮습니까|괜찮은가/.test(z))?'health':'selfOkay';
+ if(/^(?:힘들어|힘들어요|힘드네|힘들다|힘들었어|힘들었어요|힘드니|힘드냐|힘드세요|힘들지|힘들죠|피곤해|피곤해요|피곤하다|피곤하네|피곤했어|피곤하세요|피곤하니|지쳤어|지쳤어요|지친다|지쳐|지쳐요|안\s*피곤해|안\s*힘들어)$/.test(z))return !self&&(question||other||/힘드니|힘드냐|힘드세요|힘들지|힘들죠|피곤하세요|피곤하니|^안/.test(z))?'health':'selfTired';
+ if(/^(?:슬퍼|슬퍼요|슬프다|슬프네|속상해|속상해요|속상하다|우울해|우울해요|울고 싶어|기분(?:이|은)?\s*안\s*좋아|기분(?:이|은)?\s*나빠|마음(?:이)?\s*아파|안 좋은 일이 있었어|슬픈 일이 있었어)$/.test(z))return !self&&(question||other)?'day':'selfSad';
+ if(/^(?:기뻐|기뻐요|기쁘다|행복해|행복해요|행복하다|신나|신나요|기분(?:이|은)?\s*좋아|기분(?:이|은)?\s*좋아요|좋은 일이 있었어|좋은 일 생겼어|좋은 하루였어|잘 됐어|잘됐어)$/.test(z))return !self&&(question||other)?'day':'selfHappy';
+ if(/^(?:화나|화나요|화가 나|짜증나|짜증나요|속 터져|열받아|짜증 나)$/.test(z))return !self&&(question||other)?'day':'selfAngry';
+ return '';
+}
+const dailyVoice304={
+ selfBusy:[['하실 일이 많으신가 보네요. 급한 것부터 처리하세요.','할 일 많아? 급한 것부터 해.'], '아이고, 오늘 정신없나 보네. 밥은 챙겨!', '많이 바쁜가 보네. 잠깐이라도 숨 돌려.', ['정신없겠네요. 하나씩 처리해요.','정신없겠다. 하나씩 해.'], '오늘 할 게 많구나. 답장은 천천히 해도 돼.', '많이 바쁘시구나! 틈틈이 쉬세요!'],
+ selfTired:[['오늘 많이 힘드셨나 봅니다. 무슨 일이 있으셨습니까?','많이 힘들었어? 무슨 일 있었어.'], '아이고, 오늘 뭐가 그렇게 힘들었어?','고생했네. 일 때문이야? 아니면 다른 일 있었어?', ['무슨 일 있었어요? 잠깐 쉬어도 괜찮아요.','무슨 일 있었어? 잠깐 쉬어.'], '오늘 많이 지쳤나 봐. 편하게 이야기해도 돼.', '많이 힘드셨어요? 진짜 고생 많으셨어요!'],
+ selfSad:[['어떤 일이 있었는지 괜찮으시면 말씀해 주세요.','무슨 일 있었어? 얘기해 봐.'], '어, 무슨 일이야? 속상한 일 있었어?','괜찮아. 얘기해도 돼. 내가 듣고 있을게.', ['마음이 많이 안 좋으시겠어요. 무슨 일이에요?','무슨 일인데. 말해도 돼.'], '마음이 많이 무거웠겠다. 천천히 말해 줘.', '무슨 일 있으셨어요? 괜찮으시면 저한테 얘기해 주세요!'],
+ selfHappy:[['좋은 일이 있으셨나 보네요. 축하드립니다.','오, 무슨 좋은 일 있었어?'], '오~ 무슨 일인데? 너 기분 좋으니까 나도 좋네ㅋㅋ','좋다! 무슨 일 있었어? 나한테도 알려 줘.', ['좋은 일이 있었나 봐요. 다행이네요.','오, 무슨 좋은 일 있어?'], '그렇게 기쁘다니까 나도 궁금해. 무슨 일이야?', '와!! 무슨 좋은 일 있으셨어요?! 궁금해요!'],
+ selfOkay:[['다행입니다. 무리하지 마세요.','다행이네. 무리하지 마.'], '다행이다ㅋㅋ 그래도 너무 무리하진 마.', '괜찮다니 다행이네. 오늘 푹 쉬어.', ['다행이네요. 무리하지는 마세요.','다행이네. 무리하지 마.'], '응, 다행이다. 힘들면 편하게 얘기해.', '다행이에요! 그래도 잘 챙기세요!'],
+ selfAngry:[['무슨 일이 있으셨습니까? 말씀해 주셔도 됩니다.','무슨 일 있었어? 일단 천천히 얘기해.'], '누가 또 속상하게 했어? 무슨 일이야?','많이 답답했겠다. 무슨 일이야?', ['무슨 일인데요? 천천히 말씀해 주세요.','뭐 때문에 화났어? 얘기해 봐.'], '많이 답답한가 봐. 무슨 일 있었어?', '무슨 일이에요? 많이 답답하셨겠어요!'],
+ ack:[['네.','응.'],'응ㅋㅋ','응.',['네.','응.'],'응, 알겠어.','네!']
+};
+function basicReply304(n,t){
+ let c=chatContext293(n),now=Date.now(),prior=now-(c.basicAt304||0)<20*60000?c.basic304:'',k=basicIntent304(t,prior);
+ if(!k){if(String(t||'').trim()){delete c.basic304;delete c.basicAt304;}return null;}
+ let st=statusOf(n),a=String(activity41(n)||''),v=mood298(n.id).v,i=NPCS.indexOf(n),voice=arr=>chatVoice293(n,arr);
+ if(k!=='ack'&&k!=='why'){c.basic304=k;c.basicAt304=now;c.topic=k==='doing'||k==='busyAsk'?'activity':k==='health'?'health':k==='day'?'mood':'support';c.lastTopic=c.topic;c.at=now;delete c.item;delete c.other;}
+ if(dailyVoice304[k])return {line:voice(dailyVoice304[k]),k};
+ if(k==='day'){let ml=moodLine298(n,band298(v));return {line:ml+(/[?？]|너도|너는|오늘 어떠셨|오늘 어떠셨어/.test(ml)?'':' '+voice([['오늘은 어떠셨습니까?','너는 오늘 어땠어?'],'너는 오늘 어땠어?','너는? 오늘 괜찮았어?',['오늘 어떠셨어요?','너는 오늘 어땠어?'],'너는 오늘 어땠어?','오늘 어떠셨어요?'])),k};}
+ if(k==='doing'){
+  let p=places23[npcPlace23(n)]||'본부',act=a.replace(/\s*중$/,'').trim();
+  return {line:voice([['지금 '+p+'에 있습니다. '+act+' 중입니다.','지금 '+p+'에 있어. '+act+' 중이야.'],p+'에 있어. '+act+' 중이야.',p+'에서 '+act+' 중이야.',['지금 '+p+'에서 '+act+' 중이에요.','지금 '+p+'에서 '+act+' 중이야.'],p+'에 있어. '+act+' 중이야.',p+'에서 '+act+' 중이에요!']),k};
+ }
+ if(k==='busyAsk'){
+  let act=a.replace(/\s*중$/,'').trim(),busy=/업무|보고|연구|분석|관제|회의|훈련|의뢰|점검|이동|치료/.test(a)||!!st.active;
+  return {line:busy?voice([['지금은 '+act+' 일정이 있습니다.','지금은 좀 바빠. '+act+' 중이야.'],'지금은 좀 바빠. '+act+' 중이거든.','응, 지금 '+act+' 중이야.',['지금은 조금 바빠요. '+act+' 중이에요.','응, 지금 '+act+' 중이야.'],'지금은 '+act+' 중이라 조금 바빠.','지금 '+act+' 중이에요!']):voice([['지금은 잠깐 여유가 있습니다.','지금은 괜찮아. 무슨 일 있어?'],'지금은 괜찮아ㅋㅋ 무슨 일이야?','지금은 시간 돼. 왜?',['지금은 여유 있어요.','지금은 괜찮아. 왜?'],'지금은 여유 있어. 무슨 일이야?','지금은 괜찮아요! 무슨 일이에요?']),k};
+ }
+ if(k==='health'){
+  let injured=!!st.injury||/치료|부상/.test(a),low=(st.condition??100)<55||v< -30;
+  return {line:injured?voice([['아직 치료 중입니다. 신경 써 주셔서 감사합니다.','아직 치료 중이야. 걱정해 줘서 고맙다.'],'아직 치료 중이야. 잘 챙기고 있어.','아직 회복 중이야. 걱정해 줘서 고마워.',['아직 치료 중이에요.','아직 치료 중이야.'],'아직 회복 중이야. 걱정해 줘서 고마워.','아직 치료 중이에요! 걱정해 주셔서 감사해요!']):low?voice([['오늘은 조금 지친 상태입니다.','오늘은 좀 지쳤어.'],'오늘 좀 피곤하긴 하네.','오늘은 조금 힘들긴 해.',['오늘 조금 피곤해요.','오늘 좀 피곤하네.'],'오늘은 조금 쉬어야겠어.','오늘은 조금 피곤해요!']):voice([['괜찮습니다. 신경 써 주셔서 감사합니다.','괜찮아. 고맙다.'],'응, 괜찮아ㅋㅋ','응, 괜찮아. 너는?',['괜찮아요.','괜찮아.'],'응, 괜찮아. 걱정 마.','네, 괜찮아요!']),k};
+ }
+ if(k==='why'){
+  if(prior==='doing'||prior==='busyAsk'){
+   let act=a.replace(/\s*중$/,'').trim();
+   return {line:voice([['현재 '+act+' 일정이 있습니다.','지금 '+act+' 중이라서.'],'지금 '+act+' 중이거든.','지금 '+act+' 중이라서.',['지금 '+act+' 중이에요.','지금 '+act+' 중이라서.'],'지금 '+act+' 중이거든.','지금 '+act+' 중이에요!']),k};
+  }
+  if(prior==='health'&&(/치료|부상/.test(a)||st.injury))return {line:voice([['아직 회복 중입니다.','아직 회복 중이라 그래.'],'아직 회복 중이거든.','아직 회복 중이야.',['아직 회복 중이에요.','아직 회복 중이야.'],'아직 회복 중이라 그래.','아직 회복 중이에요!']),k};
+  return {line:voice([['딱히 한 가지 이유만 있는 건 아닙니다.','딱히 한 가지 이유가 있는 건 아니야.'],'그냥 이런 날도 있지.','딱히 한 가지 이유는 없어.',['딱히 한 가지 이유는 없어요.','딱히 한 가지 이유는 없어.'],'그냥 그런 날 있잖아.','그냥 그런 날도 있더라고요!']),k};
+ }
+ return null;
+}
+const replyBase298=replyFor;replyFor=function(n,t){let base=replyBase298(n,t);if(typeof base!=='string'||base.startsWith('자동 응답')||statusOf(n).active||/취침|수면|연락 두절/.test(activity41(n)))return base;let m=mood298(n.id),b=band298(m.v),ask=/기분|오늘.*어때|잘\s*지내/.test(t),q=/비밀번호|주소 알려|개인정보|기밀|비밀|사생활/.test(t),comfort=/힘내|쉬어|쉬세요|수고했|고생했|걱정|응원|무리하지/.test(t)&&!/^(?:나|저|난|전)\s/.test(t),apology=/미안|죄송|사과/.test(t),p=player298(),a=p.actions[n.id]??={};
  if(!q&&(comfort||apology)&&Date.now()-(a.comfort||0)>2*3600000){a.comfort=Date.now();let old=m.v,rel=me().relations[n.id];moodChange298(n.id,apology?6:8,apology?'플레이어의 사과':'플레이어의 위로');if(old<=-21){count298('comfort');npcMark295('comfort',n.id);rel.like=clamp298(rel.like+scale298(n.id,1));log298([n.id],apology?'플레이어의 사과를 받아들임':'플레이어의 위로를 받음',apology?'화해':'일상');}save298();}
  if(q)return base;
+ if(me().relations[n.id].like>=0){let everyday=basicReply304(n,t);if(everyday){if(everyday.k==='day'){p.seen['dialog:'+n.id+':'+b]=true;if(b===0&&me().relations[n.id].like>=90)p.seen.closeLow=true;save298();}return everyday.line;}}
  if(!ask&&m.v>=-20&&/잘했어|잘했어요|잘하네|멋있어|멋있어요|귀여워|귀여워요|잘생겼|대단해|대단하네|최고야|기특해/.test(t)&&!/안 귀여|안 멋|별로|못했|아니|않|비꼬|짜증/.test(t)){
   let now=Date.now();if(now-(m.expression300?.at||0)>10*60000){m.expression300={why:'플레이어의 칭찬',d:0,at:now};save298();}
  }
@@ -3417,30 +3491,48 @@ renderRelations=function(){
  }
  return out;
 };
-let teamRelationTab299='bond';
+let teamRelationTab299='bond',teamMember302=0;
+function latestBond303(logs,i,j){
+ let best=null;
+ for(let l of logs||[]){
+  if(!l||ordinaryBond302(l)||!l.reason||!((l.i===i&&l.j===j)||(l.i===j&&l.j===i)))continue;
+  if(!best||Number(l.at||0)>Number(best.at||0))best=l;
+ }
+ return best;
+}
 function renderTeamRelation299(){
  if(!currentUser||!document.getElementById('teamRelations299')?.classList.contains('active'))return;
- let root=document.getElementById('teamRelationBody299'),mode=teamRelationTab299;
- if(!root)return;
- document.getElementById('teamBondTab299').classList.toggle('primary',mode==='bond');
- document.getElementById('teamMoodTab299').classList.toggle('primary',mode==='mood');
- let team=team85(),rows=NPCS.map((n,i)=>({n,i,mood:mood298(n.id).v,expression:mode==='mood'?emotion300(n.id):'',peers:NPCS.flatMap((m,j)=>i===j?[]:[{m,j,score:Math.round(team.scores[i][j]),label:label87(i,j),...pairData298(i,j)}])}));
- let key=JSON.stringify([currentUser,mode,rows.map(x=>[x.mood,x.expression,x.peers.map(y=>[y.score,y.label,y.c,y.t])])]);
- if(root.dataset.key===key)return;root.dataset.key=key;
- if(mode==='mood'){
-  root.innerHTML='<div class="npcgrid">'+rows.map(({n,expression})=>'<div class="npc"><b>'+esc(n.id2)+'</b>'+moodBar298(n.id,expression)+'</div>').join('')+'</div>';
- }else{
-  root.innerHTML='<p class="small muted" style="margin:0 0 12px">각 NPC가 다른 멤버에게 느끼는 애정도 · 신뢰도 · 경계심</p><div class="teamRelationGrid299">'+rows.map(({n,peers})=>'<div class="npc"><div style="display:flex;align-items:center;gap:9px;margin-bottom:6px"><div class="avatar"><img src="'+n.photo+'" alt=""></div><b>'+esc(n.id2)+'</b></div>'+peers.map(({m,score,label,c,t})=>'<div style="padding:9px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>'+esc(m.id2)+'</b><span style="color:#d16b7b;font-variant-numeric:tabular-nums">🩷 애정도 '+score+'</span></div><div class="small muted" style="margin-top:4px">'+esc(label)+'</div><div class="small" style="margin-top:4px">💛 신뢰도 '+Math.round(t)+' · 💚 경계심 '+Math.round(c)+'</div></div>').join('')+'</div>').join('')+'</div>';
+ let root=document.getElementById('teamRelationBody299'),nav=document.getElementById('teamNav303'),mode=teamRelationTab299;
+ if(!root||!nav)return;
+ let navKey=JSON.stringify([mode,teamMember302]);
+ if(nav.dataset.key!==navKey){
+  nav.dataset.key=navKey;
+  nav.innerHTML=NPCS.map((n,i)=>{let selected=mode==='bond'&&i===teamMember302;return '<button type="button" class="btn '+(selected?'primary':'')+'" aria-pressed="'+selected+'" onclick="selectTeamMember302('+i+')">'+esc(n.id2)+'</button>';}).join('')+'<button type="button" class="btn '+(mode==='mood'?'primary':'')+'" aria-pressed="'+(mode==='mood')+'" onclick="selectTeamRelation299(\'mood\')">🩵 기분</button>';
  }
+ if(mode==='mood'){
+  let rows=NPCS.map(n=>({n,v:mood298(n.id).v,expression:emotion300(n.id)})),key=JSON.stringify([currentUser,'mood',rows.map(x=>[x.v,x.expression])]);
+  if(root.dataset.key===key)return;root.dataset.key=key;
+  root.innerHTML='<div class="npcgrid">'+rows.map(({n,expression})=>'<div class="npc"><b>'+esc(n.id2)+'</b>'+moodBar298(n.id,expression)+'</div>').join('')+'</div>';
+  return;
+ }
+ let team=team85(),i=teamMember302,n=NPCS[i],peers=NPCS.flatMap((m,j)=>{
+  if(i===j)return [];
+  let recent=latestBond303(team.logs,i,j);
+  return [{m,j,score:Math.round(team.scores[i][j]),label:label87(i,j),...pairData298(i,j),recent:recent?.reason||'',at:recent?.at||0}];
+ });
+ let key=JSON.stringify([currentUser,'bond',i,peers.map(y=>[y.score,y.label,y.c,y.t,y.recent,y.at])]);
+ if(root.dataset.key===key)return;root.dataset.key=key;
+ root.innerHTML='<div class="npc teamCard303"><div class="teamHead303"><div class="avatar"><img src="'+n.photo+'" alt=""></div><b>'+esc(n.id2)+'</b></div>'+peers.map(({m,score,label,c,t,recent})=>'<div class="teamPeer303"><div class="teamPeerTop303"><b>'+esc(m.id2)+'</b><span>🩷 애정도 '+score+'</span></div><div class="small muted">'+esc(label)+'</div><div class="small">💛 신뢰도 '+Math.round(t)+' · 💚 경계심 '+Math.round(c)+'</div><div class="teamRecent303">'+(recent?'최근: '+esc(recent):'최근 관계 기록 없음')+'</div></div>').join('')+'</div>';
 }
+window.selectTeamMember302=function(i){if(!Number.isInteger(i)||i<0||i>=NPCS.length)return;teamMember302=i;teamRelationTab299='bond';renderTeamRelation299();};
 window.selectTeamRelation299=function(mode){if(!['bond','mood'].includes(mode))return;teamRelationTab299=mode;renderTeamRelation299();};
 Object.assign(npcTypes295,{comfort:['작은 위로','메신저에서 기분이 좋지 않은 NPC 위로 1회',1000,1,true],moodgift:['기분 전환','기존 선물로 기분 1 이상 상승',1000,1,false],appointment:['함께하는 시간','NPC와 사적인 약속 1회 지키기',1500,1,true],moodobserve:['오늘의 표정','해당 NPC의 모습 직접 관찰 1회',500,1,true],reconcile:['화해의 순간','해당 NPC의 화해 대사 직접 관찰',1500,1,true]});
-const allowedBase298=npcAllowed295;npcAllowed295=function(n,t,existing=false){if(t==='comfort')return existing||mood298(n.id).v<=-21;if(t==='moodgift')return true;if(t==='appointment')return false;if(t==='moodobserve')return true;if(t==='reconcile')return existing||NPCS.some((o,j)=>o!==n&&/다툼|냉전|의견 충돌|화해/.test(pair85(NPCS.indexOf(n),j).state));return allowedBase298(n,t,existing);};
+const allowedBase298=npcAllowed295;npcAllowed295=function(n,t,existing=false){if(t==='comfort')return false;if(t==='moodgift')return true;if(t==='appointment')return false;if(t==='moodobserve')return true;if(t==='reconcile')return existing||NPCS.some((o,j)=>o!==n&&/다툼|냉전|의견 충돌|화해/.test(pair85(NPCS.indexOf(n),j).state));return allowedBase298(n,t,existing);};
 const achBase298=rows273;rows273=function(){let out=achBase298(),p=player298(),s=stats273(),c=p.count,f=p.seen,ids=NPCS.map(n=>n.id),cnt=k=>ids.filter(id=>f[k+id]).length,add=(t,id,n,d,x,k,r)=>out.push({t,id:'new:mood298_'+id,n,d,p:Number(x)||0,k,r,c:!!s.claim['mood298_'+id],u:!!s.unlock['mood298_'+id],claim:()=>{s.claim['mood298_'+id]=true;}});
- add(0,'help','마음을 읽는 사람','메신저로 위로 10회',(c.comfort||0)+(c.appointment||0),10,2000);
+ if((c.comfort||0)+(c.appointment||0)>=10||s.claim['mood298_help'])add(0,'help','마음을 읽는 사람','메신저로 위로 10회',(c.comfort||0)+(c.appointment||0),10,2000);
  add(0,'talk','관계의 시작','관계 전용 이벤트 5회 직접 관찰',c.story,5,1500);
  add(1,'high','기분 좋은 하루','NPC 기분 80 이상 달성',cnt('high:'),1,1000);
- add(1,'comfort','작은 위로','기분이 좋지 않은 NPC 위로 10회',c.comfort,10,1500);
+ if((c.comfort||0)>=10||s.claim['mood298_comfort'])add(1,'comfort','작은 위로','기분이 좋지 않은 NPC 위로 10회',c.comfort,10,1500);
  add(1,'favorite','취향 존중','6명에게 최고 선호 기존 선물 전달',cnt('favorite:'),6,2000);
  add(1,'gift','행복의 전달자','선물로 기분 25 이상 상승',+!!f.bigGift,1,1500);
  if((c.appointment||0)>=30||s.claim['mood298_appointment'])add(1,'appointment','약속을 지키는 사람','사적인 약속 30회 참석',c.appointment,30,2500);
