@@ -101,7 +101,7 @@ footer{color:#707070;font-size:10px;text-align:center;padding:25px 0 10px;letter
 .teamPeerTop303{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .teamPeerTop303>span{color:#d16b7b;font-variant-numeric:tabular-nums;white-space:nowrap}
 .teamPeer303 .small{margin-top:3px}
-.teamRecent303{font-size:11px;color:var(--muted);line-height:1.45;margin-top:3px;overflow-wrap:anywhere}
+.chatLine305{padding:6px 0;font-size:12px;line-height:1.5;color:var(--text);overflow-wrap:anywhere}.teamRecent303 summary{cursor:pointer;line-height:1.5}.teamRecent303{font-size:11px;color:var(--muted);line-height:1.45;margin-top:3px;overflow-wrap:anywhere}
 @media(max-width:560px){.teamTabs303 .btn{padding:8px 9px}.teamCard303{padding:9px}.teamPeer303{padding:7px 0}.teamPeerTop303>span{font-size:12px}}
 </style>
 </head>
@@ -217,7 +217,7 @@ footer{color:#707070;font-size:10px;text-align:center;padding:25px 0 10px;letter
 <section class="section" id="quests"><div class="quest-columns"><div class="panel"><div class="eyebrow">Daily routine</div><h2>일일 퀘스트</h2><p class="muted small">매일 자정(브라우저 현지 시간)에 갱신됩니다. 플레이어별 진행도와 보상입니다.</p><div id="questList" class="list"></div></div><div class="panel"><div class="eyebrow">Weekly objective</div><h2>주간 퀘스트</h2><p class="muted small">매주 월요일 기준으로 갱신됩니다.</p><div id="weeklyQuestList" class="list"></div></div></div><div class="panel" style="margin-top:16px"><div class="eyebrow">Limited event</div><h2>기간 한정 이벤트</h2><p class="muted small">이벤트 보상은 플레이어별로 한 번만 수령할 수 있습니다.</p><div id="eventQuestList" class="list"></div></div><div class="panel" style="margin-top:16px"><div class="eyebrow">Permanent records</div><h2>업적</h2><p class="muted small">조건을 달성하면 계정당 한 번 보상을 받을 수 있습니다.</p><div id="achievementList" class="list"></div></div></section>
 <section class="section" id="personal"><div class="panel"><h2>개인 활동</h2><p class="muted">의뢰 비용 없이 크레딧을 획득하세요. 모든 진행은 개인별로 저장됩니다.</p><div class="shop-tabs" id="personalTabs"></div><div id="personalBody" class="list"></div></div></section><section class="section" id="records"><div class="panel"><div class="eyebrow">Personal contract archive</div><h2>내 의뢰 기록</h2><div id="recordList" class="list"></div></div></section>
 <section class="section" id="schedule26"><div class="panel"><h2>BND 일정표</h2><p class="muted small">현재 상태 및 다음 4개 일상 예정 · 의뢰와 치료가 우선합니다.</p><div id="scheduleBody26"></div></div></section><section class="section" id="shop"><div class="grid"><div class="panel"><div class="eyebrow">BND supply store</div><h2>일반 상점</h2><p class="muted small">정보 거래·장비 거래·선물 거래·식음료 거래·할인 쿠폰을 이용할 수 있습니다. 구매 내역과 재고는 플레이어별로 독립 저장됩니다.</p><div class="shop-tabs" role="tablist" aria-label="상점 카테고리"><button type="button" class="shop-tab btn active" id="shop-tab-info" role="tab" aria-controls="shop-panel-info" aria-selected="true" onclick="selectShopCategory('info')">정보</button><button type="button" class="shop-tab btn" id="shop-tab-gear" role="tab" aria-controls="shop-panel-gear" aria-selected="false" onclick="selectShopCategory('gear')">장비</button><button type="button" class="shop-tab btn" id="shop-tab-gift" role="tab" aria-controls="shop-panel-gift" aria-selected="false" onclick="selectShopCategory('gift')">선물</button><button type="button" class="shop-tab btn" id="shop-tab-food" role="tab" aria-controls="shop-panel-food" aria-selected="false" onclick="selectShopCategory('food')">식음료</button><button type="button" class="shop-tab btn" id="shop-tab-coupon" role="tab" aria-controls="shop-panel-coupon" aria-selected="false" onclick="selectShopCategory('coupon')">쿠폰</button></div><div id="shop-panel-info" class="shop-category" role="tabpanel" aria-labelledby="shop-tab-info"><h3>정보 거래</h3><div id="infoShop" class="list"></div></div><div id="shop-panel-gear" class="shop-category" role="tabpanel" aria-labelledby="shop-tab-gear" hidden><h3>장비 거래</h3><div id="gearShop" class="list"></div></div><div id="shop-panel-gift" class="shop-category" role="tabpanel" aria-labelledby="shop-tab-gift" hidden><h3>선물 거래</h3><div id="giftShop" class="list"></div></div><div id="shop-panel-food" class="shop-category" role="tabpanel" aria-labelledby="shop-tab-food" hidden><h3>식음료 거래</h3><div id="foodShop224" class="list"></div></div><div id="shop-panel-coupon" class="shop-category" role="tabpanel" aria-labelledby="shop-tab-coupon" hidden><h3>할인 쿠폰</h3><div id="couponShop" class="list"></div></div></div><div class="panel"><div class="eyebrow">My inventory</div><h2>보유 아이템</h2><div id="itemInventory" class="list shop-inventory"></div><hr class="divider"><h3>보유 쿠폰</h3><div id="couponInventory" class="list"></div><hr class="divider"><h3>쿠폰 해금 현황</h3><div id="couponUnlocks" class="list"></div><hr class="divider"><h3>선물 전달 안내</h3><p class="muted small">선물은 상점에서 구매한 뒤 메신저에서 해당 멤버에게 직접 전달할 수 있습니다. 선물은 구매 제한 없이 보유할 수 있습니다. NPC별 취향과 효과는 전달하기 전까지 공개되지 않습니다.</p></div></div></section>
-<footer>BND · v304</footer>
+<footer>BND · v305</footer>
 </div>
 </div>
 <div id="profileModal" class="modal hidden"><div class="modal-card"><h2>플레이어 프로필</h2><label for="profileNickname">닉네임</label><input id="profileNickname" class="field" maxlength="18"><label for="profileIntro">자기소개</label><textarea id="profileIntro" class="field" rows="3" maxlength="120" placeholder="나를 소개하는 짧은 문장"></textarea><div class="profile-actions"><button class="btn secondary" onclick="closeProfile()">취소</button><button class="btn primary" onclick="saveProfile()">저장</button></div></div></div>
@@ -3435,10 +3435,16 @@ for(let [i,j] of pairStories298){for(let actor of [i,j]){let other=actor===i?j:i
 const availBase298=available35;available35=function(v){if(v?.moodScene298){let x=v.moodScene298,m=mood298(x.actor).v;if(x.low?m>-51:m<51)return false;}if(v?.story298){let a=moodRoot298().meeting;if(!a||a.scene!==scenes24.length+extra35.indexOf(v)||!a.ids.every(id=>npcPlace23(NPCS.find(n=>n.id===id))===place23)||Date.now()>=a.end)return false;}return availBase298(v);};
 function storyTick298(now=Date.now()){if(!active261()||simulating272)return;let s=moodRoot298(),p=player298(),a=s.meeting;
  if(a&&(a.player||now>=a.end)){delete s.meeting;save298();a=null;}
- if(a){if(!a.player&&now>=a.start&&!a.started&&a.ids.every(id=>meeting298(NPCS.find(n=>n.id===id)))){a.started=true;let v=scene35(a.scene),story=v.story298;queueScene280(a.place,a.scene);if(!story.triple){if(story.phase===0&&Math.random()<.45)npcGift298(story.i,story.j);if(Number.isInteger(a.arcKey))(s.arc??={})[a.arcKey]={phase:story.phase+1,next:now+(story.phase===0?2:5)*3600000};let i=story.i,j=story.j;change85(i,j,1,1,story.title+' · '+['함께 시간 보내기','속마음 나누기','마음을 정리함'][story.phase],'평상시');log298(a.ids,story.title+' · '+['첫 약속','이어지는 대화','마무리'][story.phase],'일상');}else log298(a.ids,story.title,'일상');save298();}return;}
- if(now<(s.nextStory||0))return;s.nextStory=now+35*60000;let candidates=pairStories298.map((x,k)=>({x,k})).filter(({x})=>free298(NPCS[x[0]])&&free298(NPCS[x[1]])&&['평상시','화해 직후'].includes(pair85(x[0],x[1]).state));let next=(s.arc??={}),due=candidates.filter(({k})=>next[k]?.phase<3&&next[k]?.next<=now);if(due.length)candidates=due;else candidates=candidates.filter(({k})=>!next[k]||next[k].phase>=3&&now-next[k].next>7*86400000);
- if(candidates.length&&Math.random()<.65){let {x,k}=candidates[Math.floor(Math.random()*candidates.length)],phase=due.length?next[k].phase:0,title=x[2],ids=[NPCS[x[0]].id,NPCS[x[1]].id],place=placeBase298(NPCS[x[0]]);let loc=places23.findIndex(n=>/휴게실/.test(n));if(loc>=0)place=loc;s.meeting={ids,place,title,arcKey:k,start:now+30000,end:now+8*60000,scene:storyIndex298[k][phase]};
+ if(a){if(!a.player&&now>=a.start&&!a.started&&a.ids.every(id=>meeting298(NPCS.find(n=>n.id===id)))){a.started=true;let v=scene35(a.scene),story=v.story298;queueScene280(a.place,a.scene);if(a.daily305){save298();return;}if(!story.triple){if(story.phase===0&&Math.random()<.45)npcGift298(story.i,story.j);if(Number.isInteger(a.arcKey))(s.arc??={})[a.arcKey]={phase:story.phase+1,next:now+(story.phase===0?2:5)*3600000};let i=story.i,j=story.j;change85(i,j,1,1,story.title+' · '+['함께 시간 보내기','속마음 나누기','마음을 정리함'][story.phase],'평상시');log298(a.ids,story.title+' · '+['첫 약속','이어지는 대화','마무리'][story.phase],'일상');}else log298(a.ids,story.title,'일상');save298();}return;}
+ if(now<(s.nextStory||0))return;s.nextStory=now+15*60000;let candidates=pairStories298.map((x,k)=>({x,k})).filter(({x})=>free298(NPCS[x[0]])&&free298(NPCS[x[1]])&&['평상시','화해 직후'].includes(pair85(x[0],x[1]).state));let next=(s.arc??={}),due=candidates.filter(({k})=>next[k]?.phase<3&&next[k]?.next<=now);if(due.length)candidates=due;else candidates=candidates.filter(({k})=>!next[k]||next[k].phase>=3&&now-next[k].next>7*86400000);
+ if(candidates.length&&Math.random()<.85){let {x,k}=candidates[Math.floor(Math.random()*candidates.length)],phase=due.length?next[k].phase:0,title=x[2],ids=[NPCS[x[0]].id,NPCS[x[1]].id],place=placeBase298(NPCS[x[0]]);let loc=places23.findIndex(n=>/휴게실/.test(n));if(loc>=0)place=loc;s.meeting={ids,place,title,arcKey:k,start:now+30000,end:now+8*60000,scene:storyIndex298[k][phase]};
  }else if(Math.random()<.35){let groups=[[0,1,2],[3,4,5]],g=groups.findIndex(xs=>xs.every(i=>free298(NPCS[i])));if(g>=0){let loc=places23.findIndex(n=>/휴게실/.test(n));s.meeting={ids:groups[g].map(i=>NPCS[i].id),place:loc>=0?loc:placeBase298(NPCS[groups[g][0]]),title:scene35(tripleStart298+g).story298.title,start:now+30000,end:now+8*60000,scene:tripleStart298+g};}}
+ if(!s.meeting){
+  let choices=dailyMeeting305(now);
+  if(choices.length){let x=choices[0],v=scene35(x),loc=places23.findIndex(n=>/휴게실/.test(n));
+   s.meeting={ids:v.ids,place:loc>=0?loc:placeBase298(NPCS.find(n=>n.id===v.ids[0])),title:v.title,daily305:true,start:now+30000,end:now+4*60000,scene:x};
+  }
+ }
  save298();
 }
 const markBase298=markGroup280;markGroup280=function(b){if(mapVisible279()&&!simulating272&&validGroup288(b)){let v=scene35(encounter43.i),p=player298(),key='scene:'+encounter43.i;if(v?.story298&&!p.seen[key]){p.seen[key]=true;let s=v.story298;if(s.triple)count298('triple');else{let k=s.i+':'+s.j;(p.stages[k]??={})[s.phase]=true;count298('story');}save298();}if(v?.bond86){let x=v.bond86,k=x.i+':'+x.j;if(/다툼|의견 충돌|냉전|화해/.test(x.state)){let f=(p.pairs[k]??={});f[x.state]=true;if(/화해/.test(x.state)){npcMark295('reconcile',NPCS[x.i].id);npcMark295('reconcile',NPCS[x.j].id);}}}}return markBase298(b);};
@@ -3448,7 +3454,7 @@ function observeMood298(){if(!active261()||!mapVisible279()||simulating272)retur
 function heart300(k){return ({호감도:'❤️',신뢰도:'💛',경계심:'💚',기분:'🩵',애정도:'🩷'})[k]||'';}
 function emotionLabel300(k){return ({joy:'😊 기쁨',happy:'🥰 행복',calm:'😐 평온',hurt:'😢 서운함',relief:'😮‍💨 안도',tired:'😮‍💨 지침',sleep:'😴 피곤함',sad:'😭 슬픔',worry:'😰 불안',anger:'😡 분노',surprise:'😮 놀람',excited:'😆 신남',doubt:'🤨 의심',sick:'🤒 몸이 아픔',shy:'😳 당황',distress:'😫 괴로움'})[k]||'😐 평온';}
 function emotionalEvent300(e){let w=e?.why||'';return /선물|사과|화해|위로|회복|재발견|수리|서운|무시|무심|잊|약속.*(?:못|어김)|연락.*(?:않|없)|분실|파손|고장|실패|위험|연락 두절|다툼|충돌|독단|의견.*엇갈|기분.*상하|보고 누락|장난|사적 질문|칭찬|당황|민망|부끄러|대성공/.test(w);}
-function emotionClass300(v,condition,activity,event,age=0){
+function emotionCandidate305(v,condition,activity,event,age=0){
  let w=event?.why||'',d=Number(event?.d)||0;
  if(/연락 두절|연락 불가/.test(activity))return 'worry';
  if(/치료|부상|입원|병실|몸살|발열/.test(activity))return 'sick';
@@ -3467,6 +3473,12 @@ function emotionClass300(v,condition,activity,event,age=0){
  }
  if(condition<45)return 'sleep';
  return v>=81?'happy':v>=51?'excited':v>=21?'joy':v>=-20?'calm':v>=-50?'tired':v>=-80?'distress':'sad';
+}
+function emotionClass300(v,condition,activity,event,age=0){
+ let b=band298(v),candidate=emotionCandidate305(v,condition,activity,event,age);
+ const allowed=[['sad','anger','distress','worry','sick'],['sad','anger','distress','hurt','worry','sick'],['hurt','doubt','tired','sleep','worry','sick'],['calm','sleep','relief','surprise','doubt','shy','sick'],['joy','relief','shy','surprise'],['excited','joy','relief','happy','surprise'],['happy','excited','joy','surprise']];
+ const fallback=['sad','distress','tired','calm','joy','excited','happy'];
+ return allowed[b].includes(candidate)?candidate:fallback[b];
 }
 function emotion300(id,now=Date.now()){
  let n=NPCS.find(x=>x.id===id),m=mood298(id),st=n?statusOf(n):{},a=n?activity41(n)+' '+(st.status||''):'';
@@ -3515,14 +3527,16 @@ function renderTeamRelation299(){
   root.innerHTML='<div class="npcgrid">'+rows.map(({n,expression})=>'<div class="npc"><b>'+esc(n.id2)+'</b>'+moodBar298(n.id,expression)+'</div>').join('')+'</div>';
   return;
  }
- let team=team85(),i=teamMember302,n=NPCS[i],peers=NPCS.flatMap((m,j)=>{
+ let team=team85(),i=teamMember302,n=NPCS[i],chats=recentChats305(),peers=NPCS.flatMap((m,j)=>{
   if(i===j)return [];
   let recent=latestBond303(team.logs,i,j);
-  return [{m,j,score:Math.round(team.scores[i][j]),label:label87(i,j),...pairData298(i,j),recent:recent?.reason||'',at:recent?.at||0}];
+  return [{m,j,score:Math.round(team.scores[i][j]),label:label87(i,j),...pairData298(i,j),recent,chat:chats[pairKey305(i,j)]}];
  });
- let key=JSON.stringify([currentUser,'bond',i,peers.map(y=>[y.score,y.label,y.c,y.t,y.recent,y.at])]);
+ let key=JSON.stringify([currentUser,'bond',i,peers.map(y=>[y.score,y.label,y.c,y.t,y.recent?.reason,y.recent?.at,y.chat?.idx,y.chat?.at])]);
  if(root.dataset.key===key)return;root.dataset.key=key;
- root.innerHTML='<div class="npc teamCard303"><div class="teamHead303"><div class="avatar"><img src="'+n.photo+'" alt=""></div><b>'+esc(n.id2)+'</b></div>'+peers.map(({m,score,label,c,t,recent})=>'<div class="teamPeer303"><div class="teamPeerTop303"><b>'+esc(m.id2)+'</b><span>🩷 애정도 '+score+'</span></div><div class="small muted">'+esc(label)+'</div><div class="small">💛 신뢰도 '+Math.round(t)+' · 💚 경계심 '+Math.round(c)+'</div><div class="teamRecent303">'+(recent?'최근: '+esc(recent):'최근 관계 기록 없음')+'</div></div>').join('')+'</div>';
+ let opened=root.dataset.member305===String(i)?[...root.querySelectorAll('details[data-pair305][open]')].map(x=>x.dataset.pair305):[];root.dataset.member305=String(i);
+ root.innerHTML='<div class="npc teamCard303"><div class="teamHead303"><div class="avatar"><img src="'+n.photo+'" alt=""></div><b>'+esc(n.id2)+'</b></div>'+peers.map(({m,j,score,label,c,t,recent,chat})=>'<div class="teamPeer303"><div class="teamPeerTop303"><b>'+esc(m.id2)+'</b><span>🩷 애정도 '+score+'</span></div><div class="small muted">'+esc(label)+'</div><div class="small">💛 신뢰도 '+Math.round(t)+' · 💚 경계심 '+Math.round(c)+'</div>'+recentDetails305(chat,recent,j)+'</div>').join('')+'</div>';
+ for(let el of root.querySelectorAll('details[data-pair305]'))if(opened.includes(el.dataset.pair305))el.open=true;
 }
 window.selectTeamMember302=function(i){if(!Number.isInteger(i)||i<0||i>=NPCS.length)return;teamMember302=i;teamRelationTab299='bond';renderTeamRelation299();};
 window.selectTeamRelation299=function(mode){if(!['bond','mood'].includes(mode))return;teamRelationTab299=mode;renderTeamRelation299();};
@@ -3556,6 +3570,105 @@ const tabMood298=tab;tab=function(name){let o=tabMood298(name);if(name==='relati
 function npcGift298(i,j){let a=NPCS[i],b=NPCS[j],items=GIFT_CATALOG.filter(g=>isFood224(g.id)&&['최애','좋아함'].includes(giftRating(b.id,g.id)));if(!items.length)return;let g=items[seed105(dayKey()+a.id+b.id)%items.length],stock=stock104(b.id),v=stock[g.id]??={at:Date.now(),count:0};v.owners289??=Array(v.count).fill(null);v.count++;v.owners289.push(null);v.at=Date.now();let d=moodChange298(b.id,12,a.id2+'의 선물 · '+g.name);player298().gifts.unshift({id:b.id,gid:g.id,name:g.name,from:a.id2,d,at:Date.now()});player298().gifts=player298().gifts.slice(0,240);log298([a.id,b.id],a.id2+' → '+b.id2+' · '+g.name,'선물',{d});}
 function playerGiftTick298(now=Date.now()){let s=player298();if(now<(s.nextGift||0))return;s.nextGift=now+3*3600000;let candidates=NPCS.filter(n=>me().relations[n.id].like>=90&&mood298(n.id).v>=51&&free298(n)&&now-((s.received??={})[n.id]||0)>=7*86400000);if(candidates.length&&Math.random()<.25){let n=candidates[Math.floor(Math.random()*candidates.length)],g=GIFT_CATALOG.filter(x=>isFood224(x.id)&&['좋아함','최애'].includes(giftRating(n.id,x.id)))[0];if(g){s.received[n.id]=now;me().inventory[g.id]=(me().inventory[g.id]||0)+1;s.gifts.unshift({id:n.id,gid:g.id,name:g.name,from:n.id2,toPlayer:true,at:now});s.gifts=s.gifts.slice(0,240);chat97(n.id,formal97(n.id)?'제 몫을 챙기면서 '+g.name+'도 준비했습니다. 받아 주세요.':'내 거 챙기면서 '+g.name+'도 준비했어. 받아.');log298([n.id],n.id2+'의 자발적인 선물 · '+g.name,'선물');}}save298();}
 setInterval(()=>{if(!active261())return;tickMood298();storyTick298();observeMood298();playerGiftTick298();if(document.getElementById('relations')?.classList.contains('active'))renderRelations();renderTeamRelation299();},30000);
+
+// v305: bounded latest completed conversation per NPC pair.
+const pairChats305=[
+[0,1,'커피 한 잔의 여유',['커피 사러 갈 건데, 너도 갈래?','좋지. 성호야, 오늘은 네가 고르는 걸로 하자.','그럼 평소 마시던 걸로.']],
+[0,1,'서로의 컨디션',['상혁아, 오늘은 좀 천천히 움직여.','왜, 나 그렇게 피곤해 보여?','아까부터 하품하던데.']],
+[0,2,'업무를 나누는 두 사람',['재현아, 남은 서류 여기 두고 가.','너도 할 거 많잖아. 반만 가져갈게.','그래. 그럼 끝나면 쉬어.']],
+[0,2,'퇴근길 식사',['오늘 저녁 뭐 먹을래?','오, 성호야. 고기 먹을까?','좋아. 애들한테도 물어봐.']],
+[0,3,'이어폰 한쪽',['태산아, 이어폰 케이스 여기 있더라.','아, 감사합니다. 잃어버린 줄 알았어요.','잘 챙겨.']],
+[0,3,'늦은 휴식',['오늘 일은 다 끝났어?','네, 이제 정리만 하면 돼요.','그럼 내일 해도 되는 건 내일 해.']],
+[0,4,'따뜻한 차',['이한아, 이 차 네 거지?','네. 형도 한 잔 드실래요?','그래. 고맙다.']],
+[0,4,'잠깐의 배려',['오늘 연구실에 오래 있었네.','할 게 좀 있었어요. 형도 쉬세요.','그래. 밥은 챙겨 먹고.']],
+[0,5,'막내의 자랑',['운학아, 무슨 좋은 일 있어?','오늘 훈련 기록 깼어요!','잘했네. 내일도 무리하지 말고.']],
+[0,5,'간식은 나중에',['운학아, 저녁 먹었어?','아직요! 근데 간식은 먹었어요.','밥부터 먹자.']],
+[1,2,'장난 섞인 응원',['재현아, 표정이 왜 그렇게 심각해ㅋㅋ','너 때문에 더 심각해지려고 한다.','에이, 웃어 봐.']],
+[1,2,'도넛 나누기',['도넛 하나 남았는데 먹을래?','반씩 나눠 먹자. 너도 좋아하잖아.','오케이, 딱 반이다.']],
+[1,3,'음악 추천',['태산아, 요즘 뭐 들어?','형한테도 한번 보내 드릴게요.','좋아. 산책할 때 들어 봐야지.']],
+[1,3,'가벼운 농담',['왜 그렇게 진지하게 보고 있어?','형이 아까 이상한 표정 지으셨잖아요.','야ㅋㅋ 못 본 척 좀 해 줘.']],
+[1,4,'산책의 발견',['이한아, 밖에 작은 찻집 생겼더라.','진짜요? 다음에 어디인지 알려 주세요.','응. 너 좋아할 것 같았어.']],
+[1,4,'취향의 차이',['이한아, 이거 맛있어?','형 입에는 조금 심심할 수도 있어요.','그래? 그래도 한 입은 먹어 봐야지.']],
+[1,5,'막내와 게임',['운학아, 이번엔 네가 이길 수 있겠어?','당연하죠! 형 방심하지 마세요.','오ㅋㅋ 자신감 좋네.']],
+[1,5,'칭찬과 장난',['오늘 제법 잘하던데?','진짜요? 형도 인정하시는 거예요?','응. 자랑은 조금만 해ㅋㅋ']],
+[2,3,'보고서 대신 휴식',['태산아, 오늘 너무 오래 붙잡고 있는 거 아니야?','형도 아직 안 가셨잖아요.','그래, 그럼 둘 다 잠깐 쉬자.']],
+[2,3,'음악 이야기',['태산아, 아까 그 노래 제목 뭐야?','형도 좋아하실 줄 몰랐어요. 보내 드릴게요.','좋아. 나중에 듣고 감상 알려 줄게.']],
+[2,4,'리더의 걱정',['이한아, 오늘 밥은 먹었어?','네, 조금 먹었어요. 형은요?','나도 이제 먹으려고.']],
+[2,4,'정리하는 하루',['오늘 연구실 일은 어땠어?','생각보다 일찍 끝났어요. 형도 오늘은 좀 쉬어요.','알겠어. 나도 정리하고 갈게.']],
+[2,5,'막내의 이야기',['운학아, 아까부터 할 말 있는 것 같던데.','형! 오늘 정말 웃긴 일 있었거든요.','뭔데? 들어 보자.']],
+[2,5,'칭찬 한마디',['오늘 네가 먼저 챙겨 줘서 편했어.','진짜요? 다음에도 제가 할게요!','그래. 근데 무리하지는 말고.']],
+[3,4,'이어폰 공유',['이 부분 한번 들어 봐.','오, 여기 분위기 좋다. 네가 고른 거야?','응. 너도 좋아할 것 같았어.']],
+[3,4,'차와 아이스티',['너 뭐 마실 거야?','얼그레이. 너는 아이스티지?','응. 어떻게 알았냐.']],
+[3,5,'막내의 질문',['운학아, 뭐 물어볼 거 있어?','형, 아까 제가 한 거 괜찮았어요?','응. 전보다 훨씬 나아졌어.']],
+[3,5,'사진 한 장',['갑자기 뭐 찍는 거야?','형 표정 웃겨서요!','야, 그건 지워.']],
+[4,5,'젤리 한 봉지',['운학아, 젤리 먹을래?','좋아요! 형 것도 남겨 둘게요.','천천히 먹어. 다 안 먹어도 돼.']],
+[4,5,'작은 상담',['오늘 무슨 일 있어? 조금 조용하네.','그냥 생각할 게 좀 있어요, 형.','그래. 말하고 싶을 때 이야기해.']]
+];
+const dailyIndices305=[];
+for(const [i,j,title,lines] of pairChats305){
+ dailyIndices305.push(scenes24.length+extra35.length);
+ extra35.push({ids:[NPCS[i].id,NPCS[j].id],lines,title,authored134:true,daily227:true,daily305:true});
+}
+function pairKey305(i,j){return Math.min(i,j)+':'+Math.max(i,j);}
+function chatStore305(){return team85().recentChats305??={};}
+function sceneSnapshot305(v,idx,place,at){
+ let lines=lines43(v).map(l=>({id:l.id||null,line:String(l.line||'')}));
+ let title=v.story298?.title||v.title||v.bond86?.state||'';
+ if(!title)title=lines.find(l=>l.id)?.line||'함께 나눈 대화';
+ return {idx,at,place:typeof place==='number'?places23[place]:place,title:String(title),lines,ids:[...new Set(v.ids)]};
+}
+function rememberChat305(v,idx,place,at){
+ if(!v||!Array.isArray(v.ids)||v.ids.length<2)return false;
+ let snap=sceneSnapshot305(v,idx,place,at),ids=snap.ids.map(id=>NPCS.findIndex(n=>n.id===id)).filter(i=>i>=0),store=chatStore305(),dirty=false;
+ for(let a=0;a<ids.length;a++)for(let b=a+1;b<ids.length;b++){
+  let k=pairKey305(ids[a],ids[b]);if(!store[k]||store[k].at<at){store[k]=snap;dirty=true;}
+ }
+ return dirty;
+}
+const tickBase305=tick43;
+tick43=function(){
+ let e=encounter43,v=e&&scene35(e.i),now=Date.now(),complete=!!(e&&v&&e.p===place23&&now>=e.next&&e.step+1>=lines43(v).length&&available35(v));
+ let out=tickBase305();
+ if(complete&&!encounter43&&rememberChat305(v,e.i,e.p,now))save298();
+ return out;
+};
+function recentChats305(){
+ let out={...chatStore305()};
+ // Previously witnessed dialogue can also be reopened, but never fabricate an old transcript.
+ for(let rec of life24().archive||[]){
+  if(!rec.at)continue;
+  let v=scene35(rec.idx);if(!v?.ids||v.ids.length<2)continue;
+  let ix=[...new Set(v.ids)].map(id=>NPCS.findIndex(n=>n.id===id)).filter(i=>i>=0),keys=[];
+  for(let a=0;a<ix.length;a++)for(let b=a+1;b<ix.length;b++){let k=pairKey305(ix[a],ix[b]);if(!out[k]||out[k].at<rec.at)keys.push(k);}
+  if(keys.length){let snap=sceneSnapshot305(v,rec.idx,rec.place,rec.at);for(let k of keys)out[k]=snap;}
+ }
+ return out;
+}
+function dailyMeeting305(now){
+ let store=chatStore305();
+ return dailyIndices305.filter(idx=>{let v=scene35(idx),[i,j]=v.ids.map(id=>NPCS.findIndex(n=>n.id===id));return v.ids.every(id=>free298(NPCS.find(n=>n.id===id)))&&['평상시','화해 직후'].includes(pair85(i,j).state)&&now-(store[pairKey305(i,j)]?.at||0)>45*60000;}).map(idx=>({idx,age:store[pairKey305(...scene35(idx).ids.map(id=>NPCS.findIndex(n=>n.id===id)))]?.at||0,r:Math.random()})).sort((a,b)=>a.age-b.age||a.r-b.r).map(x=>x.idx);
+}
+const avail305=available35;
+available35=function(v){
+ if(v?.daily305){let [i,j]=v.ids.map(id=>NPCS.findIndex(n=>n.id===id));if(!['평상시','화해 직후'].includes(pair85(i,j).state))return false;}
+ return avail305(v);
+};
+const near305=near57;
+near57=function(v){if(v?.daily305)return v.ids.every(id=>positions42[id]?.p===place23)&&v.ids.every(id=>v.ids.every(j=>Math.hypot(positions42[id].xy[0]-positions42[j].xy[0],positions42[id].xy[1]-positions42[j].xy[1])<=13));return near305(v);};
+const choose305=choose57;
+choose57=function(c,a,r=Math.random){
+ if(c.some(x=>x.v.return57||x.v.incident153||x.v.med86||x.v.bond86||x.v.rare290||x.v.story298||x.v.xmas281||x.v.birthday232!==undefined))return choose305(c,a,r);
+ let daily=c.filter(x=>x.v.daily305);if(daily.length&&r()<.55){
+  let fresh=daily.filter(x=>!a.archive.some(z=>z.idx===x.i)),pool=fresh.length?fresh:daily;return pool[Math.floor(r()*pool.length)];
+ }return choose305(c,a,r);
+};
+function recentDetails305(chat,bond,j){
+ let newest=chat&&(!bond||chat.at>=bond.at)?chat:null;
+ if(!newest&&bond)return '<div class="teamRecent303">최근: '+esc(bond.reason)+' · '+esc(date298(bond.at)+' '+time298(bond.at))+'</div>'+(chat?'<details class="teamRecent303" data-pair305="'+j+'"><summary>최근 대화 · '+esc(date298(chat.at)+' '+time298(chat.at))+'</summary>'+dialogue305(chat)+'</details>':'');
+ if(!newest)return '<div class="teamRecent303">최근 관계 기록 없음</div>';
+ return '<details class="teamRecent303" data-pair305="'+j+'"><summary>최근: '+esc(newest.title)+' · '+esc(date298(newest.at)+' '+time298(newest.at))+'</summary>'+dialogue305(newest)+'</details>';
+}
+function dialogue305(chat){return '<div class="muted small">'+esc(chat.place||'')+'</div>'+chat.lines.map(l=>'<div class="chatLine305">'+(l.id?'<b>'+esc(NPCS.find(n=>n.id===l.id)?.id2||l.id)+'</b> · ':'')+esc(l.line)+'</div>').join('');}
 
 function finishBoot257(){clearTimeout(window.bootTimeout257);document.body.classList.remove('boot257');}
 if(client253){client253.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){recovery253=true;setTimeout(recoveryUI256,0);}});restore256().finally(finishBoot257);}else{status253('연결 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인하세요.');finishBoot257();}
