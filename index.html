@@ -217,7 +217,7 @@ footer{color:#707070;font-size:10px;text-align:center;padding:25px 0 10px;letter
 <section class="section" id="quests"><div class="quest-columns"><div class="panel"><div class="eyebrow">Daily routine</div><h2>일일 퀘스트</h2><p class="muted small">매일 자정(브라우저 현지 시간)에 갱신됩니다. 플레이어별 진행도와 보상입니다.</p><div id="questList" class="list"></div></div><div class="panel"><div class="eyebrow">Weekly objective</div><h2>주간 퀘스트</h2><p class="muted small">매주 월요일 기준으로 갱신됩니다.</p><div id="weeklyQuestList" class="list"></div></div></div><div class="panel" style="margin-top:16px"><div class="eyebrow">Limited event</div><h2>기간 한정 이벤트</h2><p class="muted small">이벤트 보상은 플레이어별로 한 번만 수령할 수 있습니다.</p><div id="eventQuestList" class="list"></div></div><div class="panel" style="margin-top:16px"><div class="eyebrow">Permanent records</div><h2>업적</h2><p class="muted small">조건을 달성하면 계정당 한 번 보상을 받을 수 있습니다.</p><div id="achievementList" class="list"></div></div></section>
 <section class="section" id="personal"><div class="panel"><h2>개인 활동</h2><p class="muted">의뢰 비용 없이 크레딧을 획득하세요. 모든 진행은 개인별로 저장됩니다.</p><div class="shop-tabs" id="personalTabs"></div><div id="personalBody" class="list"></div></div></section><section class="section" id="records"><div class="panel"><div class="eyebrow">Personal contract archive</div><h2>내 의뢰 기록</h2><div id="recordList" class="list"></div></div></section>
 <section class="section" id="schedule26"><div class="panel"><h2>BND 일정표</h2><p class="muted small">현재 상태 및 다음 4개 일상 예정 · 의뢰와 치료가 우선합니다.</p><div id="scheduleBody26"></div></div></section><section class="section" id="shop"><div class="grid"><div class="panel"><div class="eyebrow">BND supply store</div><h2>일반 상점</h2><p class="muted small">정보 거래·장비 거래·선물 거래·식음료 거래·할인 쿠폰을 이용할 수 있습니다. 구매 내역과 재고는 플레이어별로 독립 저장됩니다.</p><div class="shop-tabs" role="tablist" aria-label="상점 카테고리"><button type="button" class="shop-tab btn active" id="shop-tab-info" role="tab" aria-controls="shop-panel-info" aria-selected="true" onclick="selectShopCategory('info')">정보</button><button type="button" class="shop-tab btn" id="shop-tab-gear" role="tab" aria-controls="shop-panel-gear" aria-selected="false" onclick="selectShopCategory('gear')">장비</button><button type="button" class="shop-tab btn" id="shop-tab-gift" role="tab" aria-controls="shop-panel-gift" aria-selected="false" onclick="selectShopCategory('gift')">선물</button><button type="button" class="shop-tab btn" id="shop-tab-food" role="tab" aria-controls="shop-panel-food" aria-selected="false" onclick="selectShopCategory('food')">식음료</button><button type="button" class="shop-tab btn" id="shop-tab-coupon" role="tab" aria-controls="shop-panel-coupon" aria-selected="false" onclick="selectShopCategory('coupon')">쿠폰</button></div><div id="shop-panel-info" class="shop-category" role="tabpanel" aria-labelledby="shop-tab-info"><h3>정보 거래</h3><div id="infoShop" class="list"></div></div><div id="shop-panel-gear" class="shop-category" role="tabpanel" aria-labelledby="shop-tab-gear" hidden><h3>장비 거래</h3><div id="gearShop" class="list"></div></div><div id="shop-panel-gift" class="shop-category" role="tabpanel" aria-labelledby="shop-tab-gift" hidden><h3>선물 거래</h3><div id="giftShop" class="list"></div></div><div id="shop-panel-food" class="shop-category" role="tabpanel" aria-labelledby="shop-tab-food" hidden><h3>식음료 거래</h3><div id="foodShop224" class="list"></div></div><div id="shop-panel-coupon" class="shop-category" role="tabpanel" aria-labelledby="shop-tab-coupon" hidden><h3>할인 쿠폰</h3><div id="couponShop" class="list"></div></div></div><div class="panel"><div class="eyebrow">My inventory</div><h2>보유 아이템</h2><div id="itemInventory" class="list shop-inventory"></div><hr class="divider"><h3>보유 쿠폰</h3><div id="couponInventory" class="list"></div><hr class="divider"><h3>쿠폰 해금 현황</h3><div id="couponUnlocks" class="list"></div><hr class="divider"><h3>선물 전달 안내</h3><p class="muted small">선물은 상점에서 구매한 뒤 메신저에서 해당 멤버에게 직접 전달할 수 있습니다. 선물은 구매 제한 없이 보유할 수 있습니다. NPC별 취향과 효과는 전달하기 전까지 공개되지 않습니다.</p></div></div></section>
-<footer>BND · v305</footer>
+<footer>BND · v307</footer>
 </div>
 </div>
 <div id="profileModal" class="modal hidden"><div class="modal-card"><h2>플레이어 프로필</h2><label for="profileNickname">닉네임</label><input id="profileNickname" class="field" maxlength="18"><label for="profileIntro">자기소개</label><textarea id="profileIntro" class="field" rows="3" maxlength="120" placeholder="나를 소개하는 짧은 문장"></textarea><div class="profile-actions"><button class="btn secondary" onclick="closeProfile()">취소</button><button class="btn primary" onclick="saveProfile()">저장</button></div></div></div>
@@ -3610,7 +3610,17 @@ for(const [i,j,title,lines] of pairChats305){
  extra35.push({ids:[NPCS[i].id,NPCS[j].id],lines,title,authored134:true,daily227:true,daily305:true});
 }
 function pairKey305(i,j){return Math.min(i,j)+':'+Math.max(i,j);}
-function chatStore305(){return team85().recentChats305??={};}
+function isPairChat306(v){
+ return Array.isArray(v?.ids)&&v.ids.length===2&&v.ids[0]!==v.ids[1]&&v.ids.every(id=>NPCS.some(n=>n.id===id));
+}
+function chatStore305(){
+ let store=team85().recentChats305??={};
+ // Remove only obsolete group-conversation snapshots, never the actual archive.
+ for(let [k,v] of Object.entries(store)){
+  if(!isPairChat306(v)||!Array.isArray(v.lines)||v.lines.some(l=>l.id&&!v.ids.includes(l.id))||k!==pairKey305(...v.ids.map(id=>NPCS.findIndex(n=>n.id===id))))delete store[k];
+ }
+ return store;
+}
 function sceneSnapshot305(v,idx,place,at){
  let lines=lines43(v).map(l=>({id:l.id||null,line:String(l.line||'')}));
  let title=v.story298?.title||v.title||v.bond86?.state||'';
@@ -3618,8 +3628,9 @@ function sceneSnapshot305(v,idx,place,at){
  return {idx,at,place:typeof place==='number'?places23[place]:place,title:String(title),lines,ids:[...new Set(v.ids)]};
 }
 function rememberChat305(v,idx,place,at){
- if(!v||!Array.isArray(v.ids)||v.ids.length<2)return false;
+ if(!isPairChat306(v))return false;
  let snap=sceneSnapshot305(v,idx,place,at),ids=snap.ids.map(id=>NPCS.findIndex(n=>n.id===id)).filter(i=>i>=0),store=chatStore305(),dirty=false;
+ if(snap.lines.some(l=>l.id&&!snap.ids.includes(l.id)))return false;
  for(let a=0;a<ids.length;a++)for(let b=a+1;b<ids.length;b++){
   let k=pairKey305(ids[a],ids[b]);if(!store[k]||store[k].at<at){store[k]=snap;dirty=true;}
  }
@@ -3637,10 +3648,10 @@ function recentChats305(){
  // Previously witnessed dialogue can also be reopened, but never fabricate an old transcript.
  for(let rec of life24().archive||[]){
   if(!rec.at)continue;
-  let v=scene35(rec.idx);if(!v?.ids||v.ids.length<2)continue;
+  let v=scene35(rec.idx);if(!isPairChat306(v))continue;
   let ix=[...new Set(v.ids)].map(id=>NPCS.findIndex(n=>n.id===id)).filter(i=>i>=0),keys=[];
   for(let a=0;a<ix.length;a++)for(let b=a+1;b<ix.length;b++){let k=pairKey305(ix[a],ix[b]);if(!out[k]||out[k].at<rec.at)keys.push(k);}
-  if(keys.length){let snap=sceneSnapshot305(v,rec.idx,rec.place,rec.at);for(let k of keys)out[k]=snap;}
+  if(keys.length){let snap=sceneSnapshot305(v,rec.idx,rec.place,rec.at);if(snap.lines.some(l=>l.id&&!snap.ids.includes(l.id)))continue;for(let k of keys)out[k]=snap;}
  }
  return out;
 }
@@ -3669,6 +3680,112 @@ function recentDetails305(chat,bond,j){
  return '<details class="teamRecent303" data-pair305="'+j+'"><summary>최근: '+esc(newest.title)+' · '+esc(date298(newest.at)+' '+time298(newest.at))+'</summary>'+dialogue305(newest)+'</details>';
 }
 function dialogue305(chat){return '<div class="muted small">'+esc(chat.place||'')+'</div>'+chat.lines.map(l=>'<div class="chatLine305">'+(l.id?'<b>'+esc(NPCS.find(n=>n.id===l.id)?.id2||l.id)+'</b> · ':'')+esc(l.line)+'</div>').join('');}
+
+// v307 – contextual recommendations, local curated catalogues (no API calls).
+const recMusic307=[
+ ['잔잔한 분위기','비 오는 날이나 조용한 밤에 듣기 괜찮아.',[
+ '검정치마 - EVERYTHING','아이유 - 밤편지','적재 - 별 보러 가자','혁오 - 위잉위잉','잔나비 - 주저하는 연인들을 위해','백예린 - Square (2017)','폴킴 - 모든 날, 모든 순간','성시경 - 너의 모든 순간','이문세 - 옛사랑','김광석 - 서른 즈음에']],
+ ['기분 전환','기분 전환하고 싶을 때 잘 어울려.',[
+ 'DAY6 - 한 페이지가 될 수 있게','볼빨간사춘기 - 여행','AKMU - DINOSAUR','세븐틴 - 아주 NICE','SHINee - View','TWICE - Dance The Night Away','레드벨벳 - 빨간 맛','윤하 - 사건의 지평선','BTS - Dynamite','NewJeans - Super Shy']],
+ ['감성적인 분위기','가만히 생각을 정리하고 싶을 때 듣기 괜찮아.',[
+ '정승환 - 눈사람','태연 - 그대라는 시','헤이즈 - 비도 오고 그래서','Crush - Beautiful','아이유 - Love poem','AKMU - 어떻게 이별까지 사랑하겠어, 널 사랑하는 거지','박효신 - 야생화','이소라 - 바람이 분다','윤하 - 기다리다','김동률 - 다시 사랑한다 말할까']],
+ ['밴드와 록','리듬이 선명해서 답답한 기분을 환기하기 좋아.',[
+ '혁오 - TOMBOY','NELL - 기억을 걷는 시간','DAY6 - 예뻤어','자우림 - 스물다섯, 스물하나','YB - 나는 나비','잔나비 - 뜨거운 여름밤은 가고 남은 건 볼품없지만','Coldplay - Viva La Vida','Oasis - Wonderwall','Queen - Don’t Stop Me Now','The Beatles - Hey Jude']],
+ ['그루브와 팝','가볍게 움직이거나 기분을 바꾸고 싶을 때 좋아.',[
+ 'Bruno Mars - Treasure','Daft Punk - Get Lucky','The Weeknd - Blinding Lights','Dua Lipa - Levitating','Michael Jackson - Billie Jean','Maroon 5 - Sunday Morning','Pharrell Williams - Happy','Mark Ronson - Uptown Funk','Justin Timberlake - CAN’T STOP THE FEELING!','Ariana Grande - no tears left to cry']],
+ ['편안한 연주와 팝','집에서 쉬거나 차 한 잔 마실 때 잘 어울려.',[
+ 'Yiruma - River Flows in You','Yiruma - Kiss the Rain','Debussy - Clair de lune','Erik Satie - Gymnopédie No. 1','Joe Hisaishi - One Summer’s Day','Norah Jones - Don’t Know Why','Carpenters - Close to You','Louis Armstrong - What a Wonderful World','Laufey - From The Start','Bill Withers - Just the Two of Us']]
+];
+const recBooks307=[
+ ['소설','이야기에 천천히 집중해 보기 좋아.', ['나미야 잡화점의 기적 — 히가시노 게이고','어린 왕자 — 앙투안 드 생텍쥐페리','모모 — 미하엘 엔데','데미안 — 헤르만 헤세','나의 라임 오렌지나무 — J. M. 바스콘셀로스','불편한 편의점 — 김호연','달러구트 꿈 백화점 — 이미예','아몬드 — 손원평','완득이 — 김려령','채식주의자 — 한강']],
+ ['생각할 거리','읽고 나서 생각해 볼 거리가 많아.', ['1984 — 조지 오웰','동물농장 — 조지 오웰','멋진 신세계 — 올더스 헉슬리','파리 대왕 — 윌리엄 골딩','변신 — 프란츠 카프카','이방인 — 알베르 카뮈','죄와 벌 — 표도르 도스토옙스키','노인과 바다 — 어니스트 헤밍웨이','오만과 편견 — 제인 오스틴','위대한 개츠비 — F. 스콧 피츠제럴드']],
+ ['추리와 모험','다음 장이 궁금해지는 이야기가 좋아서.', ['그리고 아무도 없었다 — 애거서 크리스티','오리엔트 특급 살인 — 애거서 크리스티','ABC 살인 사건 — 애거서 크리스티','용의자 X의 헌신 — 히가시노 게이고','백야행 — 히가시노 게이고','셜록 홈즈: 주홍색 연구 — 아서 코난 도일','보물섬 — 로버트 루이스 스티븐슨','해저 2만 리 — 쥘 베른','80일간의 세계 일주 — 쥘 베른','호빗 — J. R. R. 톨킨']],
+ ['교양과 에세이','짧게 나눠 읽거나 생각을 넓히기 좋아.', ['코스모스 — 칼 세이건','사피엔스 — 유발 하라리','정의란 무엇인가 — 마이클 샌델','팩트풀니스 — 한스 로슬링 외','이기적 유전자 — 리처드 도킨스','총, 균, 쇠 — 재레드 다이아몬드','침묵의 봄 — 레이첼 카슨','아주 작은 습관의 힘 — 제임스 클리어','미움받을 용기 — 기시미 이치로·고가 후미타케','나는 나로 살기로 했다 — 김수현']]
+];
+const recFilms307=[
+ ['편안한 영화','부담 없이 여유롭게 보기 좋아.', ['리틀 포레스트','카모메 식당','월터의 상상은 현실이 된다','어바웃 타임','라라랜드','비긴 어게인','인턴','월-E','라따뚜이','코코']],
+ ['몰입감 있는 영화','이야기에 집중하고 싶을 때 추천할 만해.', ['인터스텔라','인셉션','컨택트','마션','트루먼 쇼','그래비티','나이브스 아웃','셔터 아일랜드','프레스티지','메멘토']],
+ ['재미있는 영화','기분 전환하기에 괜찮아.', ['극한직업','써니','스쿨 오브 락','나 홀로 집에','백 투 더 퓨처','박물관이 살아있다!','주토피아','인사이드 아웃','톱건: 매버릭','스파이더맨: 뉴 유니버스']]
+];
+const recPrefs307=[
+ {music:[0,5,3,2,4],book:[2,3],film:[1,0,2],food:['삼겹살','돼지국밥','제육볶음','소고기 덮밥','김치찌개','라면','불고기','순두부찌개','돈가스','된장찌개','육개장','닭갈비'],drink:['헤이즐넛 커피','아이스 아메리카노','따뜻한 아메리카노','카푸치노','녹차','보리차'],snack:['김밥 한 줄','견과류','에너지바','삶은 달걀','치즈','구운 식빵']},
+ {music:[4,1,3,0,2],book:[0,2],film:[2,0,1],food:['닭강정','닭갈비','치킨','비빔밥','닭가슴살 샐러드','치킨 샌드위치','떡볶이','김밥','돈가스','불고기','쌀국수','햄버거'],drink:['아이스 아메리카노','카푸치노','콜드브루','카페라떼','아이스티','따뜻한 커피'],snack:['도넛','닭강정','프레첼','쿠키','요거트','과일','치즈케이크']},
+ {music:[2,1,4,0,3],book:[3,0],film:[1,2,0],food:['햄버거','제육볶음','김밥','피자','라면','돈가스','치킨','비빔밥','카레','국밥','샌드위치','파스타'],drink:['아이스 아메리카노','초코라떼','카페라떼','따뜻한 아메리카노','밀크티','이온음료'],snack:['초콜릿','쿠키','에너지바','견과류','도넛','과일']},
+ {music:[3,0,2,4,5],book:[1,2],film:[1,0,2],food:['초밥','연어 덮밥','해물우동','돈가스','알리오 올리오','카레','라면','회덮밥','해물 파스타','김치볶음밥','쌀국수','비빔밥'],drink:['아이스티','아이스 아메리카노','캐모마일티','콜드브루','밀크티','얼그레이'],snack:['쿠키','초콜릿','감자칩','견과류','과일','젤리']},
+ {music:[5,0,2,3,4],book:[0,1],film:[0,1,2],food:['초밥','연어 샐러드','해물죽','참치마요 샌드위치','새우 크림 파스타','우동','해물 순두부찌개','김밥','연어 덮밥','소바','해물 리조또','샐러드'],drink:['얼그레이','밀크티','녹차','말차라떼','아이스 아메리카노','캐모마일티','따뜻한 홍차'],snack:['젤리','과일','마들렌','쿠키','푸딩','작은 샌드위치','견과류']},
+ {music:[1,4,3,2,0],book:[0,2],film:[2,0,1],food:['삼겹살','햄버거','치킨','피자','떡볶이','라면','돈가스','불고기','카레','김밥','닭강정','부대찌개'],drink:['초코라떼','아이스티','밀크티','아이스 아메리카노','딸기라떼','이온음료','카페라떼'],snack:['생크림 케이크','도넛','아이스크림','초콜릿','쿠키','젤리','푸딩','와플']}
+];
+const recHobby307=[['가벼운 산책','책상 정리','영화 한 편 보기','커피 내려 마시기'],['음악 틀고 산책하기','춤 연습하기','영상 보기','카페에서 쉬기'],['친구한테 연락하기','영화 보기','노래 듣기','가벼운 게임'],['플레이리스트 정리하기','새 음악 찾아 듣기','사진 찍기','게임하기'],['차 우려 마시기','수족관 구경하기','사진 정리하기','음악 들으며 쉬기'],['친구랑 게임하기','사진 찍기','농구하기','디저트 만들기']];
+const recPlaces307=[['산책로','본부 옥상','카페','식당'],['산책로','상가 골목','카페','광장'],['식당','카페','광장','산책로'],['PC방','산책로','카페','광장'],['카페','산책로','광장','식당'],['PC방','광장','카페','식당']];
+function recIntent307(t,prior){
+ const q=t.trim().replace(/[\s!?.,~…ㅋㅎㅠㅜ]+$/g,'');
+ if(!q||/비밀번호|주소 알려|기밀|비밀|개인정보|사생활|의뢰|임무|작전|장비|무기|선물.*(?:받았|먹었|썼|사용)|추천.*(?:했어\?|했었)/.test(t))return null;
+ const ask=/추천|뭐\s*(?:가\s*)?(?:좋|먹|마시|마실|볼|보지|읽|듣|할|하지|사|줄)|어떤.*(?:좋|어때)|어디.*(?:갈|놀러|가기)|뭘\s*(?:먹|마시|보|읽|듣|할|사|줄)|골라\s*줘|할\s*만한|들을\s*만한|읽을\s*만한|볼\s*만한/.test(q);
+ if(ask){
+  if(/선물|사\s*줄|사줘|사\s*줘|뭐\s*주지|뭘\s*주/.test(q))return {k:'gift',target:recTarget307(q)};
+  if(/노래|음악|곡\s*추천|플레이리스트|팝송|듣/.test(q))return {k:'music',tag:/슬픈|우울|이별|눈물/.test(q)?2:/신나|신나는|밝은|기분 전환/.test(q)?1:/잔잔|조용|비 오는|밤에/.test(q)?0:/밴드|록|락/.test(q)?3:/팝송|팝 음악/.test(q)?4:null};
+  if(/책|소설|도서|읽/.test(q))return {k:'book'};
+  if(/영화|볼거리|뭐\s*볼까|뭐\s*보지|뭘\s*볼까/.test(q))return {k:'film'};
+  if(/디저트|간식|후식/.test(q))return {k:'snack'};
+  if(/커피|음료|카페.*(?:메뉴|마시|마실)|차\s*추천|마시|마실/.test(q))return {k:'drink'};
+  if(/메뉴|밥|식사|점심|저녁|아침|먹/.test(q))return {k:'food',tag:/아침|가볍|간단/.test(q)?'light':/따뜻|추워|국물/.test(q)?'warm':null};
+  if(/어디.*(?:갈|놀러|가기)|장소|놀러\s*갈/.test(q))return {k:'place'};
+  if(/취미|할\s*일|심심|뭐\s*하(?:지|면|ㄹ까)|뭐\s*할까|뭘\s*할까/.test(q))return {k:'hobby'};
+ }
+ if(/심심해(?:요)?$/.test(q))return {k:'hobby'};
+ if(prior&&/^(?:다른\s*(?:거|건|것|곡|노래|책|영화|메뉴)(?:는|도|요|\s*추천해\s*줘)?|또\s*(?:추천해\s*줘|있어|뭐 있어)|하나\s*더|그거\s*말고|별로(?:야|예요|인데)?|싫어(?:요)?|맘에\s*안\s*들어|마음에\s*안\s*들어)$/.test(q))return {k:prior.k,target:prior.target,tag:prior.tag,again:true};
+ if(prior&&/^(?:왜|왜요|이유는|왜\s*추천해|왜\s*그거|어떤 점이 좋아)$/.test(q))return {follow:'reason'};
+ if(prior&&/^(?:좋아(?:요)?|좋다|좋네|괜찮네|마음에 들어|맘에 들어|고마워(?:요)?|감사합니다|추천 고마워|들어볼게|먹어볼게|볼게|읽어볼게|그래|응|네)$/.test(q))return {follow:'yes'};
+ return null;
+}
+function recTarget307(q){return NPCS.find(n=>[n.name,n.name?.slice(1),n.id2,n.id==='riwoo'?'리우':null,n.id==='park'?'성호':null].some(x=>x&&q.toLowerCase().includes(x.toLowerCase())))?.id||null;}
+function recPool307(n,intent){
+ const i=NPCS.indexOf(n),p=recPrefs307[i],k=intent.k,make=(name,why='',tag=null)=>({name,why,tag});
+ if(k==='music'||k==='book'||k==='film'){
+  const all=k==='music'?recMusic307:k==='book'?recBooks307:recFilms307,order=p[k].slice();
+  // Explicit emotional/song style request may use that genre even when not in the usual five.
+  if(k==='music'&&Number.isInteger(intent.tag)&&!order.includes(intent.tag))order.push(intent.tag);
+  return order.flatMap(g=>all[g][2].map(name=>make(name,all[g][1],g)));
+ }
+ if(k==='gift'){
+  const target=NPCS.find(x=>x.id===intent.target)||n;
+  return GIFT_CATALOG.filter(g=>['최애','좋아함'].includes(giftRating(target.id,g.id))).map(g=>make(g.name,'취향에 잘 맞는 선물이야.',target.id));
+ }
+ const list=k==='hobby'?recHobby307[i]:k==='place'?recPlaces307[i]:p[k]||[];
+ return list.map(name=>make(name,k==='food'?'한 끼 메뉴로 괜찮아.':k==='drink'?'한 잔 마시면서 쉬기 좋아.':k==='snack'?'간식으로 먹기 괜찮아.':k==='place'?'잠깐 기분 전환하기 좋은 곳이야.':'여유 시간에 해 보기 괜찮아.',k==='food'?(/김밥|샐러드|샌드위치|죽/.test(name)?'light':/찌개|국밥|라면|우동|쌀국수|육개장|죽/.test(name)?'warm':null):null));
+}
+function recReply307(n,t){
+ const i=NPCS.indexOf(n),root=me().recommend307??={},old=root[n.id],now=Date.now(),prior=old&&now-old.at<20*60000?old:null,intent=recIntent307(t,prior),voice=a=>chatVoice293(n,a);
+ if(!intent){delete root[n.id];return null;}
+ if(intent.follow){
+  prior.at=now;
+  if(intent.follow==='reason'){let w=prior.last.why;return voice([[w.replace(/괜찮아\.$/,'괜찮습니다.').replace(/좋아\.$/,'좋습니다.').replace(/좋아서\.$/,'좋아서요.').replace(/많아\.$/,'많습니다.').replace(/좋은 곳이야\.$/,'좋은 곳입니다.').replace(/선물이야\.$/,'선물입니다.'),w],w,w,[w.replace(/괜찮아\.$/,'괜찮아요.').replace(/좋아\.$/,'좋아요.').replace(/좋아서\.$/,'좋아서요.').replace(/많아\.$/,'많아요.').replace(/좋은 곳이야\.$/,'좋은 곳이에요.').replace(/선물이야\.$/,'선물이에요.'),w],w,w.replace(/괜찮아\.$/,'괜찮아요!').replace(/좋아\.$/,'좋아요!').replace(/좋아서\.$/,'좋아서요!').replace(/많아\.$/,'많아요!').replace(/좋은 곳이야\.$/,'좋은 곳이에요!').replace(/선물이야\.$/,'선물이에요!')]);}
+  return voice([['마음에 드셨다니 다행입니다.','마음에 들면 됐어.'],'오ㅋㅋ 다행이다!','좋아. 나중에 어땠는지 알려 줘.',['괜찮으시다니 다행이에요.','오, 다행이다.'],'마음에 들었으면 좋겠네.','와! 마음에 드셨으면 좋겠어요!']);
+ }
+ const k=intent.k;let pool=recPool307(n,intent);
+ if(!pool.length)return voice([['추천할 만한 것이 떠오르지 않습니다.','딱히 생각나는 게 없어.'],'음, 지금은 딱히 모르겠네ㅋㅋ','지금은 생각나는 게 없네.',['지금은 생각나는 게 없어요.','지금은 딱히 생각 안 나.'],'조금 더 생각해 봐야겠네.','지금은 잘 모르겠어요!']);
+ let same=prior?.k===k&&prior.target===intent.target,seen=same?prior.seen||[]:[],available=pool.filter(x=>!seen.includes(x.name));
+ if(!available.length){delete root[n.id];return voice([['추천할 만한 것은 모두 말씀드렸습니다.','생각나는 건 다 말했어.'],'내가 아는 건 거의 다 말했어ㅋㅋ','일단 이 정도! 다른 분야도 물어봐.',['추천할 만한 건 다 말씀드렸어요.','생각나는 건 다 말했어.'],'지금은 이 정도 떠오르네.','제가 생각한 건 다 추천했어요!']);}
+ let tag=intent.tag;
+ if(k==='music'&&tag==null){let v=mood298(n.id).v,h=new Date().getHours(),weather=weather57();tag=/비|눈/.test(weather)||h>=22||h<5?0:v>=51?1:v<=-51?2:recPrefs307[i].music[0];}
+ if(k==='food'&&tag==null&&new Date().getHours()<10)tag='light';
+ let preferred=available.filter(x=>x.tag===tag);if(tag!=null&&preferred.length)available=preferred;
+ else if(['music','book','film'].includes(k)&&Math.random()<.65){let first=available[0].tag;available=available.filter(x=>x.tag===first);}
+ let item=available[Math.floor(Math.random()*available.length)],name=item.name;
+ root[n.id]={k,target:intent.target,tag:intent.tag,at:now,last:item,seen:[...seen,item.name].slice(-100)};
+ let c=chatContext293(n);delete c.basic304;delete c.basicAt304;delete c.topic;delete c.lastTopic;delete c.other;delete c.item;
+ if(k==='book'&&(n.id==='riwoo'||n.id==='21'))return n.id==='riwoo'?'나 책은 잘 안 읽는데ㅋㅋ '+name+' 어때?':'책은 많이 안 읽지만, '+name+' 정도는 어떨까?';
+ let target=k==='gift'&&NPCS.find(x=>x.id===intent.target),who=target?target.name.slice(1)+' 선물이라면 ':k==='gift'?'선물이라면 ':'';
+ return voice([[who+'추천은 '+name+'입니다.',who+name+'. 괜찮을 거야.'],who+name+' 어때? '+item.why,who+name+' 추천! '+item.why,[who+name+' 추천해요.',who+name+' 어때? '+item.why],who+name+' 어때? '+item.why,who+name+' 추천해요!! 한번 골라 보세요!']);
+}
+const replyBase307=replyFor;
+replyFor=function(n,t){
+ if(me().relations[n.id]?.like>=0&&!statusOf(n).active&&!/취침|수면|연락 두절/.test(activity41(n))){
+  const answer=recReply307(n,t);
+  if(answer!==null){save298();return answer;}
+ }
+ return replyBase307(n,t);
+};
 
 function finishBoot257(){clearTimeout(window.bootTimeout257);document.body.classList.remove('boot257');}
 if(client253){client253.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){recovery253=true;setTimeout(recoveryUI256,0);}});restore256().finally(finishBoot257);}else{status253('연결 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인하세요.');finishBoot257();}
